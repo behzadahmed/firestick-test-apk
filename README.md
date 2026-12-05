@@ -2,28 +2,21 @@
 
 Temporary **Lite debug** build for testing remux buffers, IEC DTS-HD MA / DTS:X, and DV7 / dual-meta HDR10 strip on Fire Stick (Fire OS **32-bit ABI**).
 
-Login is configured with the same public Nuvio project URL/key as the official 2.0.8 release, so QR / email sign-in should work.
+Login uses the same public Nuvio project config as official 2.0.8.
 
-## Download (use armv7 on Fire Stick)
-
-Fire TV Stick models (including 4K Max 2nd gen `AFTKRT`) use a **32-bit** application ABI. Install the **armv7** APK, not arm64.
+## Download (armv7 for Fire Stick)
 
 - [APK armv7 (Fire Stick)](https://github.com/behzadahmed/firestick-test-apk/raw/main/Nuvio-2.0.8-android-lite-armv7-firestick-debug.apk)
 - [ZIP armv7](https://github.com/behzadahmed/firestick-test-apk/raw/main/Nuvio-2.0.8-android-lite-armv7-firestick-debug.zip)
 
-## After install
+## Latest fix
 
-1. Open **Nuvio Legacy**
-2. Scan the QR with your phone, or use email/password
-3. Uninstall the old test APK first if install fails (same package: `space.nuvio.nativelegacy.strictdebug`)
+Fire Stick advertises native DTS-HD but it freezes. This build **forces IEC 61937** for DTS/DTS-HD/DTS:X instead of native passthrough. If IEC cannot open, it falls back to FFmpeg decode (not the broken native path).
 
-Optional (phones / 64-bit Android TV boxes only):
-
-- [APK arm64](https://github.com/behzadahmed/firestick-test-apk/raw/main/Nuvio-2.0.8-android-lite-arm64-firestick-debug.apk)
-- [ZIP arm64](https://github.com/behzadahmed/firestick-test-apk/raw/main/Nuvio-2.0.8-android-lite-arm64-firestick-debug.zip)
+After install, open **Nuvio Legacy**, play a DTS remux. You may still see “Áudio DTS nativo” (toast wording), but playback should move and audio should reach eARC.
 
 ## Notes
 
-- Lite = no P2P motor
-- Built without libcurl/libjpeg/libwebp — some posters may be blank; focus on remux / DTS / DV playback
-- Source branch: `cursor/firestick-remux-dv7-dts-6bfa` in nuvio-native-legacy
+- Package: `space.nuvio.nativelegacy.strictdebug`
+- Uninstall the previous test APK before installing if needed
+- Lite = no P2P; posters may be blank without libcurl/libjpeg
