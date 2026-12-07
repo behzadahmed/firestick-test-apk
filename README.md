@@ -6,9 +6,9 @@ Login uses the same public Nuvio project config as official 2.0.8.
 
 ## Arc with the Legacy look (armv7, Fire Stick)
 
-**Latest:** https://github.com/behzadahmed/firestick-test-apk/releases/download/legacy-arc-firestick-6/Nuvio-Legacy-Arc-armv7.apk
+**Latest:** https://github.com/behzadahmed/firestick-test-apk/releases/download/legacy-arc-firestick-7/Nuvio-Legacy-Arc-armv7.apk
 
-Package `com.nuvio.tv.test.legacyarc`. Legacy experience now includes color episode ratings, polished context islands, and Legacy-style player OSD.
+Package `com.nuvio.tv.test.legacyarc`. Legacy player OSD now applies on the live custom control deck (discs/pills, accent bar, deeper scrim).
 
 ## Legacy native build (armv7 for Fire Stick)
 
