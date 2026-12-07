@@ -1,7 +1,7 @@
 From d774449df3b2b6edbeb26229ca2ac10be9b5a4c5 Mon Sep 17 00:00:00 2001
 From: Cursor Agent <cursoragent@cursor.com>
 Date: Mon, 7 Dec 2026 11:56:25 +0000
-Subject: [PATCH 1/5] Add Nuvio Legacy look: Legacy theme, Inter Display font,
+Subject: [PATCH 1/6] Add Nuvio Legacy look: Legacy theme, Inter Display font,
  Legacy poster focus
 
 Legacy palette from nuvio-native-legacy src/layout.h (#0D0D0D canvas,
@@ -13279,7 +13279,7 @@ index 897aeb699..7f12cbac2 100644
 From 25388557b82ef06a05aa30489a9d3c02ce9ad619 Mon Sep 17 00:00:00 2001
 From: Cursor Agent <cursoragent@cursor.com>
 Date: Mon, 7 Dec 2026 13:01:55 +0000
-Subject: [PATCH 2/5] Rename launcher to Nuvio Legacy Arc; package suffix
+Subject: [PATCH 2/6] Rename launcher to Nuvio Legacy Arc; package suffix
  .legacyarc for Fire Stick sideload
 
 ---
@@ -13767,7 +13767,7 @@ index 5f0e40643..ea1db4630 100644
 From b955d48232bf91cda90269c04071a8195d66ef6f Mon Sep 17 00:00:00 2001
 From: Cursor Agent <cursoragent@cursor.com>
 Date: Mon, 7 Dec 2026 16:57:29 +0000
-Subject: [PATCH 3/5] Legacy look: Original Nuvio UI by default; Legacy detail
+Subject: [PATCH 3/6] Legacy look: Original Nuvio UI by default; Legacy detail
  page sizing
 
 Unset installs use ORIGINAL_NUVIO so detail shows IMDb episode ratings,
@@ -13939,7 +13939,7 @@ index 41ca714ab..4cef03337 100644
 From 0ca1b2508e087cb0d4b217d6b4049aa667e588ed Mon Sep 17 00:00:00 2001
 From: Cursor Agent <cursoragent@cursor.com>
 Date: Mon, 7 Dec 2026 17:14:37 +0000
-Subject: [PATCH 4/5] Legacy look: context menus as floating glass islands
+Subject: [PATCH 4/6] Legacy look: context menus as floating glass islands
 
 NuvioDialog uses Legacy #121316 island + 16dp radius; PanelActionRow uses
 tall wash-focus rows; episode options wrap actions in the same island.
@@ -14193,7 +14193,7 @@ index 8b98dc26b..ceeb1e268 100644
 From a28c84b7d875a7685922ac85fcafdab37282b0fc Mon Sep 17 00:00:00 2001
 From: Cursor Agent <cursoragent@cursor.com>
 Date: Mon, 7 Dec 2026 18:20:37 +0000
-Subject: [PATCH 5/5] Add Legacy as a third Interface Experience option.
+Subject: [PATCH 5/6] Add Legacy as a third Interface Experience option.
 
 Wire InterfaceExperience.LEGACY through the same Appearance picker as
 Nuvio V2 / Original, drive LocalLegacyLook for classic chrome, and sync
@@ -14522,6 +14522,762 @@ index 4cef03337..4147bb039 100644
          assertEquals(UiScaleMode.AUTOMATIC, decoded.uiScaleMode)
          assertEquals(75, decoded.manualUiScalePercent)
          assertEquals(10, decoded.autoScaleFineTunePercent)
+-- 
+2.43.0
+
+
+From 2ce14355ef7748d45453f827136171d3d04eb7c5 Mon Sep 17 00:00:00 2001
+From: Cursor Agent <cursoragent@cursor.com>
+Date: Mon, 7 Dec 2026 18:46:47 +0000
+Subject: [PATCH 6/6] Legacy experience: richer ratings, context islands, and
+ player OSD.
+
+Match Legacy Glass UI more closely: color-ramped episode IMDb chips,
+32dp floating context islands with headers, and Legacy player discs /
+accent progress bar when Interface Experience is Legacy.
+---
+ .../com/nuvio/tv/ui/components/NuvioDialog.kt |  31 +++--
+ .../nuvio/tv/ui/components/PanelComponents.kt |  24 ++--
+ .../screens/detail/EpisodeOptionsOverlay.kt   |  77 +++++++++++-
+ .../screens/detail/EpisodeRatingsSection.kt   |  22 +++-
+ .../tv/ui/screens/detail/EpisodesSection.kt   |  65 +++++++---
+ .../tv/ui/screens/player/PlayerScreen.kt      | 119 ++++++++++++++----
+ .../com/nuvio/tv/ui/theme/LegacyChrome.kt     |  65 ++++++++++
+ 7 files changed, 329 insertions(+), 74 deletions(-)
+ create mode 100644 app/src/main/java/com/nuvio/tv/ui/theme/LegacyChrome.kt
+
+diff --git a/app/src/main/java/com/nuvio/tv/ui/components/NuvioDialog.kt b/app/src/main/java/com/nuvio/tv/ui/components/NuvioDialog.kt
+index 9096f9c69..969a07277 100644
+--- a/app/src/main/java/com/nuvio/tv/ui/components/NuvioDialog.kt
++++ b/app/src/main/java/com/nuvio/tv/ui/components/NuvioDialog.kt
+@@ -31,6 +31,7 @@ import androidx.compose.runtime.remember
+ import androidx.compose.runtime.setValue
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.draw.clip
++import androidx.compose.ui.draw.shadow
+ import androidx.compose.ui.graphics.Brush
+ import androidx.compose.ui.graphics.Color
+ import androidx.compose.ui.input.key.onPreviewKeyEvent
+@@ -44,6 +45,7 @@ import androidx.tv.material3.ExperimentalTvMaterial3Api
+ import androidx.tv.material3.MaterialTheme
+ import androidx.tv.material3.Text
+ import com.nuvio.tv.ui.screens.ambient.AmbientDialogEffect
++import com.nuvio.tv.ui.theme.LegacyChrome
+ 
+ @OptIn(ExperimentalTvMaterial3Api::class)
+ @Composable
+@@ -69,21 +71,23 @@ fun NuvioDialog(
+     var isReady by remember { mutableStateOf(!suppressFirstKeyUp) }
+     val dialogDensity = LocalDensity.current
+     val v2 = LocalV2Appearance.current != null
+-    // Nuvio Legacy ctxmenu / detmais: floating glass island (#121316 @ ~98%), radius ~32px.
++    // Nuvio Legacy ctxmenu: floating island (#121316 @ ~98%), radius 32, width 420.
+     val legacyIsland = NuvioTheme.isLegacyLook
+     val resources = LocalResources.current
+     val dialogWindowHeightPx = if (v2) {
+         LocalWindowInfo.current.containerSize.height.takeIf { it > 0 } ?: resources.displayMetrics.heightPixels
+     } else resources.displayMetrics.heightPixels
+     val maxDialogHeight = (with(dialogDensity) { dialogWindowHeightPx.toDp() } - NuvioTheme.spacing.xxxl).coerceAtLeast(320.dp)
+-    val resolvedCorner = if (legacyIsland) 16.dp else containerCornerRadius
+-    val resolvedWidth = if (legacyIsland && width == 520.dp) 420.dp else width
++    val resolvedCorner = if (legacyIsland) LegacyChrome.IslandRadius else containerCornerRadius
++    val resolvedWidth = if (legacyIsland && (width == 520.dp || width == 500.dp)) LegacyChrome.IslandWidth else width
+     val containerShape = RoundedCornerShape(resolvedCorner)
+     val solid = solidWithoutBlur && !com.nuvio.tv.ui.v2.quality.LocalGlassTokens.current.liveBlur
+     val backgroundModifier = when {
+         v2 -> Modifier.nuvioGlass(GlassRole.MODAL, shape = containerShape, neutralBackdrop = solid)
+         legacyIsland && containerBrush == null ->
+-            Modifier.background(Color(0xFA121316), containerShape)
++            Modifier
++                .shadow(18.dp, containerShape, clip = false, ambientColor = Color.Black.copy(alpha = 0.42f), spotColor = Color.Black.copy(alpha = 0.42f))
++                .background(LegacyChrome.Island, containerShape)
+         containerBrush == null -> Modifier.background(Color.Black.copy(alpha = 0.85f), containerShape)
+         else -> Modifier.background(containerBrush, containerShape)
+     }
+@@ -111,7 +115,7 @@ fun NuvioDialog(
+                         if (containerBorderColor != null) {
+                             Modifier.border(containerBorderWidth, containerBorderColor, containerShape)
+                         } else if (legacyIsland) {
+-                            Modifier.border(1.dp, Color.White.copy(alpha = 0.06f), containerShape)
++                            Modifier.border(1.dp, LegacyChrome.IslandBorder, containerShape)
+                         } else {
+                             Modifier
+                         }
+@@ -133,15 +137,21 @@ fun NuvioDialog(
+                 Column(
+                     modifier = Modifier
+                         .fillMaxWidth()
+-                        .padding(if (legacyIsland) 14.dp else contentPadding),
+-                    verticalArrangement = Arrangement.spacedBy(if (legacyIsland) 4.dp else contentSpacing)
++                        .padding(if (legacyIsland) LegacyChrome.IslandPad else contentPadding),
++                    verticalArrangement = Arrangement.spacedBy(if (legacyIsland) LegacyChrome.RowGap else contentSpacing)
+                 ) {
+                     if (title.isNotBlank()) {
+                         Text(
+                             text = title,
+-                            style = MaterialTheme.typography.titleLarge.copy(textDirection = title.contentTextDirection()),
++                            style = (if (legacyIsland) {
++                                MaterialTheme.typography.titleLarge.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
++                            } else {
++                                MaterialTheme.typography.titleLarge
++                            }).copy(textDirection = title.contentTextDirection()),
+                             color = NuvioTheme.colors.TextPrimary,
+-                            modifier = Modifier.fillMaxWidth(),
++                            modifier = Modifier
++                                .fillMaxWidth()
++                                .then(if (legacyIsland) Modifier.padding(start = 6.dp, end = 6.dp, top = 4.dp) else Modifier),
+                             textAlign = titleTextAlign,
+                             maxLines = 1,
+                             overflow = TextOverflow.Ellipsis
+@@ -152,7 +162,8 @@ fun NuvioDialog(
+                         Text(
+                             text = subtitle,
+                             style = MaterialTheme.typography.bodyMedium,
+-                            color = NuvioTheme.colors.TextSecondary
++                            color = if (legacyIsland) NuvioTheme.colors.TextSecondary.copy(alpha = 0.72f) else NuvioTheme.colors.TextSecondary,
++                            modifier = if (legacyIsland) Modifier.padding(start = 6.dp, end = 6.dp, bottom = 6.dp) else Modifier
+                         )
+                     }
+ 
+diff --git a/app/src/main/java/com/nuvio/tv/ui/components/PanelComponents.kt b/app/src/main/java/com/nuvio/tv/ui/components/PanelComponents.kt
+index 843f2befb..6d9e700a6 100644
+--- a/app/src/main/java/com/nuvio/tv/ui/components/PanelComponents.kt
++++ b/app/src/main/java/com/nuvio/tv/ui/components/PanelComponents.kt
+@@ -103,13 +103,13 @@ internal fun PanelActionRow(
+ ) {
+     val contentAlpha = if (enabled) 1f else 0.45f
+     val v2 = LocalV2Appearance.current != null
+-    // Legacy ctx rows: ~60px tall, ~22–32px radius, focused white wash ~14% (not a fat white ring).
++    // Legacy ctx rows: 56–60 tall, radius ~22, focused white wash ~14% (not a fat white ring).
+     val legacyIsland = com.nuvio.tv.ui.theme.NuvioTheme.isLegacyLook
+     var focused by remember { mutableStateOf(false) }
+     val actionShape = RoundedCornerShape(
+         when {
+             v2 -> 10.dp
+-            legacyIsland -> 12.dp
++            legacyIsland -> com.nuvio.tv.ui.theme.LegacyChrome.RowRadius
+             else -> 999.dp
+         }
+     )
+@@ -124,12 +124,12 @@ internal fun PanelActionRow(
+         colors = CardDefaults.colors(
+             containerColor = when {
+                 v2 -> Color.Transparent
+-                legacyIsland -> Color.White.copy(alpha = if (focused) 0.14f else 0.04f)
++                legacyIsland -> if (focused) com.nuvio.tv.ui.theme.LegacyChrome.FocusWash else com.nuvio.tv.ui.theme.LegacyChrome.RowRest
+                 else -> Color.White.copy(alpha = 0.08f)
+             },
+             focusedContainerColor = when {
+                 v2 -> Color.Transparent
+-                legacyIsland -> Color.White.copy(alpha = 0.14f)
++                legacyIsland -> com.nuvio.tv.ui.theme.LegacyChrome.FocusWash
+                 else -> Color.White.copy(alpha = 0.08f)
+             }
+         ),
+@@ -147,9 +147,9 @@ internal fun PanelActionRow(
+         Row(
+             modifier = Modifier
+                 .fillMaxWidth()
+-                .height(if (legacyIsland) 48.dp else Dp.Unspecified)
++                .height(if (legacyIsland) com.nuvio.tv.ui.theme.LegacyChrome.RowHeight else Dp.Unspecified)
+                 .padding(
+-                    horizontal = if (legacyIsland) 16.dp else 14.dp,
++                    horizontal = if (legacyIsland) 20.dp else 14.dp,
+                     vertical = when {
+                         legacyIsland -> 0.dp
+                         v2 -> 12.dp
+@@ -157,7 +157,7 @@ internal fun PanelActionRow(
+                     }
+                 ),
+             verticalAlignment = Alignment.CenterVertically,
+-            horizontalArrangement = Arrangement.spacedBy(if (legacyIsland) 12.dp else 9.dp)
++            horizontalArrangement = Arrangement.spacedBy(if (legacyIsland) 14.dp else 9.dp)
+         ) {
+             if (icon != null) {
+                 Icon(
+@@ -165,13 +165,17 @@ internal fun PanelActionRow(
+                     contentDescription = null,
+                     tint = Color.White.copy(alpha = contentAlpha),
+                     modifier = Modifier
+-                        .width(if (legacyIsland) 20.dp else 16.dp)
+-                        .height(if (legacyIsland) 20.dp else 16.dp)
++                        .width(if (legacyIsland) 22.dp else 16.dp)
++                        .height(if (legacyIsland) 22.dp else 16.dp)
+                 )
+             }
+             Text(
+                 text = label,
+-                style = MaterialTheme.typography.bodyMedium,
++                style = if (legacyIsland) {
++                    MaterialTheme.typography.bodyLarge.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Medium)
++                } else {
++                    MaterialTheme.typography.bodyMedium
++                },
+                 color = Color.White.copy(alpha = contentAlpha),
+                 maxLines = 1,
+                 overflow = TextOverflow.Ellipsis
+diff --git a/app/src/main/java/com/nuvio/tv/ui/screens/detail/EpisodeOptionsOverlay.kt b/app/src/main/java/com/nuvio/tv/ui/screens/detail/EpisodeOptionsOverlay.kt
+index 7029618ce..cd3354574 100644
+--- a/app/src/main/java/com/nuvio/tv/ui/screens/detail/EpisodeOptionsOverlay.kt
++++ b/app/src/main/java/com/nuvio/tv/ui/screens/detail/EpisodeOptionsOverlay.kt
+@@ -42,6 +42,7 @@ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.draw.clip
+ import androidx.compose.ui.draw.drawWithCache
++import androidx.compose.ui.draw.shadow
+ import androidx.compose.ui.focus.FocusRequester
+ import androidx.compose.ui.focus.focusProperties
+ import androidx.compose.ui.focus.focusRequester
+@@ -219,7 +220,12 @@ internal fun EpisodeOptionsOverlay(
+     val horizontalPadding = if (isNoneStyle || !isCompactLayout) 64.dp else 32.dp
+     val verticalPadding = if (isNoneStyle || !isCompactLayout) 48.dp else 24.dp
+     val contentSpacing = if (isNoneStyle || !isCompactLayout) 72.dp else 40.dp
+-    val actionsWidth = if (isNoneStyle || !isCompactLayout) 360.dp else 320.dp
++    val legacyIslandChrome = NuvioTheme.isLegacyLook
++    val actionsWidth = when {
++        legacyIslandChrome -> com.nuvio.tv.ui.theme.LegacyChrome.IslandWidth
++        isNoneStyle || !isCompactLayout -> 360.dp
++        else -> 320.dp
++    }
+     val blurBackdrop = shouldBlurEpisodeOverlayBackdrop(
+         style = style,
+         blurUnwatchedEpisodes = blurUnwatchedEpisodes,
+@@ -561,10 +567,21 @@ internal fun EpisodeOptionsOverlay(
+                                     .then(
+                                         if (legacyIsland) {
+                                             Modifier
+-                                                .clip(RoundedCornerShape(16.dp))
+-                                                .background(Color(0xFA121316))
+-                                                .border(1.dp, Color.White.copy(alpha = 0.06f), RoundedCornerShape(16.dp))
+-                                                .padding(14.dp)
++                                                .shadow(
++                                                    18.dp,
++                                                    RoundedCornerShape(com.nuvio.tv.ui.theme.LegacyChrome.IslandRadius),
++                                                    clip = false,
++                                                    ambientColor = Color.Black.copy(alpha = 0.42f),
++                                                    spotColor = Color.Black.copy(alpha = 0.42f)
++                                                )
++                                                .clip(RoundedCornerShape(com.nuvio.tv.ui.theme.LegacyChrome.IslandRadius))
++                                                .background(com.nuvio.tv.ui.theme.LegacyChrome.Island)
++                                                .border(
++                                                    1.dp,
++                                                    com.nuvio.tv.ui.theme.LegacyChrome.IslandBorder,
++                                                    RoundedCornerShape(com.nuvio.tv.ui.theme.LegacyChrome.IslandRadius)
++                                                )
++                                                .padding(com.nuvio.tv.ui.theme.LegacyChrome.IslandPad)
+                                         } else {
+                                             Modifier
+                                         }
+@@ -583,9 +600,57 @@ internal fun EpisodeOptionsOverlay(
+                                     }
+                                     .focusGroup(),
+                                 verticalArrangement = Arrangement.spacedBy(
+-                                    if (legacyIsland) 4.dp else NuvioTheme.spacing.md
++                                    if (legacyIsland) com.nuvio.tv.ui.theme.LegacyChrome.RowGap else NuvioTheme.spacing.md
+                                 )
+                             ) {
++                                if (legacyIsland) {
++                                    Column(
++                                        modifier = Modifier
++                                            .fillMaxWidth()
++                                            .padding(horizontal = 6.dp, vertical = 8.dp),
++                                        verticalArrangement = Arrangement.spacedBy(6.dp)
++                                    ) {
++                                        Text(
++                                            text = title,
++                                            style = MaterialTheme.typography.titleLarge.copy(
++                                                fontWeight = FontWeight.Bold
++                                            ),
++                                            color = textColor,
++                                            maxLines = 2,
++                                            overflow = TextOverflow.Ellipsis
++                                        )
++                                        Row(
++                                            horizontalArrangement = Arrangement.spacedBy(10.dp),
++                                            verticalAlignment = Alignment.CenterVertically
++                                        ) {
++                                            Text(
++                                                text = episodeLabel,
++                                                style = MaterialTheme.typography.bodyMedium,
++                                                color = mutedTextColor,
++                                                maxLines = 1
++                                            )
++                                            ratingLabel?.let { rating ->
++                                                val score = imdbRating ?: 0.0
++                                                Box(
++                                                    modifier = Modifier
++                                                        .clip(RoundedCornerShape(8.dp))
++                                                        .background(
++                                                            com.nuvio.tv.ui.theme.LegacyChrome.episodeRatingColor(score)
++                                                        )
++                                                        .padding(horizontal = 8.dp, vertical = 3.dp)
++                                                ) {
++                                                    Text(
++                                                        text = rating,
++                                                        style = MaterialTheme.typography.labelLarge.copy(
++                                                            fontWeight = FontWeight.SemiBold
++                                                        ),
++                                                        color = com.nuvio.tv.ui.theme.LegacyChrome.episodeRatingTextColor(score)
++                                                    )
++                                                }
++                                            }
++                                        }
++                                    }
++                                }
+                                 actions.forEachIndexed { index, action ->
+                                     EpisodeOverlayActionButton(
+                                         action = action,
+diff --git a/app/src/main/java/com/nuvio/tv/ui/screens/detail/EpisodeRatingsSection.kt b/app/src/main/java/com/nuvio/tv/ui/screens/detail/EpisodeRatingsSection.kt
+index c9b4b139a..7252199d8 100644
+--- a/app/src/main/java/com/nuvio/tv/ui/screens/detail/EpisodeRatingsSection.kt
++++ b/app/src/main/java/com/nuvio/tv/ui/screens/detail/EpisodeRatingsSection.kt
+@@ -95,14 +95,19 @@ fun EpisodeRatingsSection(
+     }
+     val defaultChipColor = NuvioTheme.colors.BackgroundCard
+     val defaultChipTextColor = NuvioTheme.colors.TextSecondary
+-    val seasonRatings = remember(episodesForSeason, ratings) {
++    val legacyLook = NuvioTheme.isLegacyLook
++    val seasonRatings = remember(episodesForSeason, ratings, legacyLook) {
+         episodesForSeason.mapNotNull { episode ->
+             val season = episode.season ?: return@mapNotNull null
+             val episodeNumber = episode.episode ?: return@mapNotNull null
+             val rating = ratings[season to episodeNumber]
+             val ratingText = rating?.let { String.format("%.1f", it) } ?: "—"
+-            val chipColor = rating?.let(::ratingColor) ?: defaultChipColor
+-            val chipTextColor = rating?.let(::ratingTextColor) ?: defaultChipTextColor
++            val chipColor = rating?.let {
++                if (legacyLook) com.nuvio.tv.ui.theme.LegacyChrome.episodeRatingColor(it) else ratingColor(it)
++            } ?: defaultChipColor
++            val chipTextColor = rating?.let {
++                if (legacyLook) com.nuvio.tv.ui.theme.LegacyChrome.episodeRatingTextColor(it) else ratingTextColor(it)
++            } ?: defaultChipTextColor
+             EpisodeRatingChipUi(
+                 id = episode.id,
+                 seasonNumber = season,
+@@ -262,7 +267,9 @@ fun EpisodeRatingsSection(
+                                 // empty onClick stays; clearAndSetSemantics replaces the chip's two
+                                 // Texts with one name that carries both the episode and its rating.)
+                                 .clearAndSetSemantics { contentDescription = ratingDescription },
+-                            shape = CardDefaults.shape(shape = RoundedCornerShape(14.dp)),
++                            shape = CardDefaults.shape(
++                                shape = RoundedCornerShape(if (legacyLook) 12.dp else 14.dp)
++                            ),
+                             colors = CardDefaults.colors(
+                                 containerColor = episodeRating.chipColor,
+                                 focusedContainerColor = episodeRating.chipColor
+@@ -270,14 +277,17 @@ fun EpisodeRatingsSection(
+                             border = CardDefaults.border(
+                                 focusedBorder = Border(
+                                     border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+-                                    shape = RoundedCornerShape(14.dp)
++                                    shape = RoundedCornerShape(if (legacyLook) 12.dp else 14.dp)
+                                 )
+                             ),
+                             scale = CardDefaults.scale(focusedScale = 1.03f)
+                         ) {
+                             Column(
+                                 modifier = Modifier
+-                                    .size(width = 72.dp, height = 46.dp)
++                                    .size(
++                                        width = if (legacyLook) 84.dp else 72.dp,
++                                        height = if (legacyLook) 54.dp else 46.dp
++                                    )
+                                     .padding(horizontal = NuvioTheme.spacing.sm, vertical = 6.dp),
+                                 horizontalAlignment = Alignment.CenterHorizontally,
+                                 verticalArrangement = Arrangement.Center
+diff --git a/app/src/main/java/com/nuvio/tv/ui/screens/detail/EpisodesSection.kt b/app/src/main/java/com/nuvio/tv/ui/screens/detail/EpisodesSection.kt
+index 0fa764973..3eaf0d3ce 100644
+--- a/app/src/main/java/com/nuvio/tv/ui/screens/detail/EpisodesSection.kt
++++ b/app/src/main/java/com/nuvio/tv/ui/screens/detail/EpisodesSection.kt
+@@ -1235,22 +1235,55 @@ private fun EpisodeCard(
+                         }
+ 
+                         ratingLabel?.let { rating ->
+-                            Row(
+-                                horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs),
+-                                verticalAlignment = Alignment.CenterVertically
+-                            ) {
+-                                ImdbRatingSourceLabel(
+-                                    logoModifier = Modifier
+-                                        .width(cardMetrics.imdbLogoWidth)
+-                                        .height(cardMetrics.imdbLogoHeight),
+-                                    textStyle = metaLabelStyle,
+-                                    textColor = textSecondary
+-                                )
+-                                Text(
+-                                    text = rating,
+-                                    style = ratingStyle,
+-                                    maxLines = 1
+-                                )
++                            val legacyLook = NuvioTheme.isLegacyLook
++                            val score = imdbRating ?: 0.0
++                            if (legacyLook) {
++                                Row(
++                                    horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs),
++                                    verticalAlignment = Alignment.CenterVertically
++                                ) {
++                                    ImdbRatingSourceLabel(
++                                        logoModifier = Modifier
++                                            .width(cardMetrics.imdbLogoWidth)
++                                            .height(cardMetrics.imdbLogoHeight),
++                                        textStyle = metaLabelStyle,
++                                        textColor = textSecondary
++                                    )
++                                    Box(
++                                        modifier = Modifier
++                                            .clip(RoundedCornerShape(8.dp))
++                                            .background(
++                                                com.nuvio.tv.ui.theme.LegacyChrome.episodeRatingColor(score)
++                                            )
++                                            .padding(horizontal = 8.dp, vertical = 2.dp)
++                                    ) {
++                                        Text(
++                                            text = rating,
++                                            style = ratingStyle.copy(
++                                                color = com.nuvio.tv.ui.theme.LegacyChrome.episodeRatingTextColor(score)
++                                            ),
++                                            maxLines = 1
++                                        )
++                                    }
++                                }
++                            } else {
++                                Row(
++                                    horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs),
++                                    verticalAlignment = Alignment.CenterVertically
++                                ) {
++                                    ImdbRatingSourceLabel(
++                                        logoModifier = Modifier
++                                            .width(cardMetrics.imdbLogoWidth)
++                                            .height(cardMetrics.imdbLogoHeight),
++                                        textStyle = metaLabelStyle,
++                                        textColor = textSecondary
++                                    )
++                                    Text(
++                                        text = rating,
++                                        style = ratingStyle,
++                                        maxLines = 1
++                                    )
++                                }
+                             }
+                         }
+ 
+diff --git a/app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerScreen.kt b/app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerScreen.kt
+index b4b4f0da6..e0957c79d 100644
+--- a/app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerScreen.kt
++++ b/app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerScreen.kt
+@@ -3657,6 +3657,7 @@ private fun PlayerControlsOverlay(
+     val customSourcePainter = rememberRawSvgPainter(R.raw.ic_player_source)
+     val customAspectPainter = rememberRawSvgPainter(R.raw.ic_player_aspect_ratio)
+     val customEpisodesPainter = rememberRawSvgPainter(R.raw.ic_player_episodes)
++    val legacyPlayer = NuvioTheme.isLegacyLook
+ 
+     val density = LocalDensity.current
+     val clearanceOffsetPx = with(density) { (NuvioTheme.spacing.xl - SUBTITLE_CONTROLS_GAP).toPx() }
+@@ -3712,8 +3713,11 @@ private fun PlayerControlsOverlay(
+                 listOfNotNull(resChip, sizeChip, audioChip).forEach { label ->
+                     Box(
+                         modifier = Modifier
+-                            .clip(RoundedCornerShape(999.dp))
+-                            .background(Color.White.copy(alpha = 0.12f))
++                            .clip(RoundedCornerShape(if (legacyPlayer) 10.dp else 999.dp))
++                            .background(
++                                if (legacyPlayer) com.nuvio.tv.ui.theme.LegacyChrome.Disc
++                                else Color.White.copy(alpha = 0.12f)
++                            )
+                             .padding(horizontal = NuvioTheme.spacing.sm, vertical = 3.dp)
+                     ) {
+                         Text(
+@@ -3731,13 +3735,13 @@ private fun PlayerControlsOverlay(
+         Box(
+             modifier = Modifier
+                 .fillMaxWidth()
+-                .height(200.dp)
++                .height(if (legacyPlayer) 240.dp else 200.dp)
+                 .align(Alignment.BottomCenter)
+                 .background(
+                     Brush.verticalGradient(
+                         colors = listOf(
+                             Color.Transparent,
+-                            Color.Black.copy(alpha = 0.8f)
++                            Color.Black.copy(alpha = if (legacyPlayer) 0.88f else 0.8f)
+                         )
+                     )
+                 )
+@@ -3754,7 +3758,12 @@ private fun PlayerControlsOverlay(
+                         controlsClearancePx = (rootHeight - top - clearanceOffsetPx).coerceAtLeast(0f)
+                     }
+                 }
+-                .padding(start = NuvioTheme.spacing.xxl, end = NuvioTheme.spacing.xxl, top = NuvioTheme.spacing.xl, bottom = 48.dp)
++                .padding(
++                    start = if (legacyPlayer) com.nuvio.tv.ui.theme.LegacyChrome.PlayerMargin else NuvioTheme.spacing.xxl,
++                    end = if (legacyPlayer) com.nuvio.tv.ui.theme.LegacyChrome.PlayerMargin else NuvioTheme.spacing.xxl,
++                    top = NuvioTheme.spacing.xl,
++                    bottom = if (legacyPlayer) 40.dp else 48.dp
++                )
+         ) {
+             val skipIntroVisible = uiState.activeSkipInterval != null
+             val hasEpisodeContext = uiState.currentSeason != null && uiState.currentEpisode != null
+@@ -3829,7 +3838,9 @@ private fun PlayerControlsOverlay(
+ 
+                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                     Row(
+-                        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs),
++                        horizontalArrangement = Arrangement.spacedBy(
++                            if (legacyPlayer) com.nuvio.tv.ui.theme.LegacyChrome.PlayerDiscGap else NuvioTheme.spacing.xs
++                        ),
+                         verticalAlignment = Alignment.CenterVertically
+                     ) {
+                         ControlButton(
+@@ -4010,7 +4021,9 @@ private fun PlayerControlsOverlay(
+ 
+             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                 Row(
+-                    horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
++                    horizontalArrangement = Arrangement.spacedBy(
++                        if (legacyPlayer) com.nuvio.tv.ui.theme.LegacyChrome.PlayerDiscGap else NuvioTheme.spacing.sm
++                    ),
+                     verticalAlignment = Alignment.CenterVertically
+                 ) {
+                     PillControlButton(
+@@ -4228,6 +4241,9 @@ internal fun PillControlButton(
+     labelMaxLines: Int = Int.MAX_VALUE
+ ) {
+     val isV2 = LocalV2Appearance.current != null
++    val legacyLook = NuvioTheme.isLegacyLook
++    val accent = NuvioTheme.colors.Secondary
++    val onAccent = NuvioTheme.colors.OnSecondary
+     Button(
+         onClick = onClick,
+         modifier = modifier
+@@ -4253,23 +4269,44 @@ internal fun PillControlButton(
+                     else -> false
+                 }
+             }
+-            .onFocusChanged { if (it.isFocused) onFocused?.invoke() },
++            .onFocusChanged { if (it.isFocused) onFocused?.invoke() }
++            .then(
++                if (legacyLook) Modifier.heightIn(min = com.nuvio.tv.ui.theme.LegacyChrome.PlayerDiscSize)
++                else Modifier
++            ),
+         colors = ButtonDefaults.colors(
+-            containerColor = if (isV2) Color.Transparent else Color.White.copy(alpha = 0.14f),
+-            focusedContainerColor = if (isV2) Color.Transparent else Color.White,
++            containerColor = when {
++                isV2 -> Color.Transparent
++                legacyLook -> com.nuvio.tv.ui.theme.LegacyChrome.Disc
++                else -> Color.White.copy(alpha = 0.14f)
++            },
++            focusedContainerColor = when {
++                isV2 -> Color.Transparent
++                legacyLook -> accent
++                else -> Color.White
++            },
+             contentColor = Color.White,
+-            focusedContentColor = if (isV2) Color.White else Color.Black
++            focusedContentColor = when {
++                isV2 -> Color.White
++                legacyLook -> onAccent
++                else -> Color.Black
++            }
+         ),
+         scale = if (isV2) ButtonDefaults.scale(focusedScale = 1f) else ButtonDefaults.scale(),
+         shape = ButtonDefaults.shape(shape = RoundedCornerShape(50))
+     ) {
+         if (iconPainter != null) {
+-            Icon(painter = iconPainter, contentDescription = null, modifier = Modifier.size(18.dp))
++            Icon(painter = iconPainter, contentDescription = null, modifier = Modifier.size(if (legacyLook) 22.dp else 18.dp))
+         } else {
+-            Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(18.dp))
++            Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(if (legacyLook) 22.dp else 18.dp))
+         }
+-        Spacer(modifier = Modifier.width(8.dp))
+-        Text(text = label, style = MaterialTheme.typography.labelLarge, maxLines = labelMaxLines, overflow = TextOverflow.Ellipsis)
++        Spacer(modifier = Modifier.width(if (legacyLook) 10.dp else 8.dp))
++        Text(
++            text = label,
++            style = if (legacyLook) MaterialTheme.typography.titleSmall else MaterialTheme.typography.labelLarge,
++            maxLines = labelMaxLines,
++            overflow = TextOverflow.Ellipsis
++        )
+     }
+ }
+ 
+@@ -4289,12 +4326,15 @@ internal fun ControlButton(
+     modifier: Modifier = Modifier
+ ) {
+     var isFocused by remember { mutableStateOf(false) }
++    val legacyLook = NuvioTheme.isLegacyLook
++    val accent = NuvioTheme.colors.Secondary
++    val onAccent = NuvioTheme.colors.OnSecondary
+ 
+     IconButton(
+         onClick = onClick,
+         enabled = enabled,
+         modifier = modifier
+-            .size(NuvioTheme.spacing.xxxl)
++            .size(if (legacyLook) com.nuvio.tv.ui.theme.LegacyChrome.PlayerDiscSize else NuvioTheme.spacing.xxxl)
+             .then(
+                 if (focusRequester != null) Modifier.focusRequester(focusRequester)
+                 else Modifier
+@@ -4333,10 +4373,19 @@ internal fun ControlButton(
+                 if (it.isFocused) onFocused?.invoke()
+             },
+         colors = IconButtonDefaults.colors(
+-            containerColor = Color.Transparent,
+-            focusedContainerColor = Color.White,
++            containerColor = when {
++                legacyLook -> com.nuvio.tv.ui.theme.LegacyChrome.Disc
++                else -> Color.Transparent
++            },
++            focusedContainerColor = when {
++                legacyLook -> accent
++                else -> Color.White
++            },
+             contentColor = Color.White,
+-            focusedContentColor = Color.Black
++            focusedContentColor = when {
++                legacyLook -> onAccent
++                else -> Color.Black
++            }
+         ),
+         shape = IconButtonDefaults.shape(shape = CircleShape)
+     ) {
+@@ -4344,13 +4393,13 @@ internal fun ControlButton(
+             Icon(
+                 painter = iconPainter,
+                 contentDescription = contentDescription,
+-                modifier = Modifier.size(NuvioTheme.spacing.xl)
++                modifier = Modifier.size(if (legacyLook) 24.dp else NuvioTheme.spacing.xl)
+             )
+         } else {
+             Icon(
+                 imageVector = icon,
+                 contentDescription = contentDescription,
+-                modifier = Modifier.size(28.dp)
++                modifier = Modifier.size(if (legacyLook) 26.dp else 28.dp)
+             )
+         }
+     }
+@@ -4376,9 +4425,13 @@ private fun ProgressBar(
+     chapterFractions: List<Float> = emptyList(),
+     warming: Boolean = false
+ ) {
+-    val v2ProgressBrush = if (com.nuvio.tv.ui.v2.appearance.LocalV2Appearance.current != null) {
+-        com.nuvio.tv.ui.theme.createThemeBrush(com.nuvio.tv.ui.v2.appearance.v2AccentColors())
+-    } else androidx.compose.ui.graphics.SolidColor(Color.White)
++    val legacyLook = NuvioTheme.isLegacyLook
++    val v2ProgressBrush = when {
++        com.nuvio.tv.ui.v2.appearance.LocalV2Appearance.current != null ->
++            com.nuvio.tv.ui.theme.createThemeBrush(com.nuvio.tv.ui.v2.appearance.v2AccentColors())
++        legacyLook -> androidx.compose.ui.graphics.SolidColor(NuvioTheme.colors.Secondary)
++        else -> androidx.compose.ui.graphics.SolidColor(Color.White)
++    }
+     val geometry = PlaybackTimelineGeometry.from(playbackPosition, currentPosition, bufferedPosition, duration)
+     val progress = geometry.played
+     val bufferedProgress = geometry.buffered
+@@ -4507,7 +4560,12 @@ private fun ProgressBar(
+     ) {
+         val trackWidth = maxWidth
+         val trackHeight by animateDpAsState(
+-            targetValue = if (isFocused) 8.dp else 4.dp,
++            targetValue = when {
++                legacyLook && isFocused -> com.nuvio.tv.ui.theme.LegacyChrome.PlayerBarHeightFocused
++                legacyLook -> com.nuvio.tv.ui.theme.LegacyChrome.PlayerBarHeight
++                isFocused -> 8.dp
++                else -> 4.dp
++            },
+             animationSpec = tween(160),
+             label = "trackHeight"
+         )
+@@ -4517,7 +4575,16 @@ private fun ProgressBar(
+                 .fillMaxWidth()
+                 .height(trackHeight)
+                 .clip(RoundedCornerShape(50))
+-                .background(Color.White.copy(alpha = if (isFocused) 0.24f else 0.18f))
++                .background(
++                    Color.White.copy(
++                        alpha = when {
++                            legacyLook && isFocused -> 0.28f
++                            legacyLook -> 0.20f
++                            isFocused -> 0.24f
++                            else -> 0.18f
++                        }
++                    )
++                )
+                 // Neutral buffer tint remains distinct from both the dim track and themed played fill.
+                 .playerProgressFill(
+                     progress = { animatedProgress },
+diff --git a/app/src/main/java/com/nuvio/tv/ui/theme/LegacyChrome.kt b/app/src/main/java/com/nuvio/tv/ui/theme/LegacyChrome.kt
+new file mode 100644
+index 000000000..bc0dec952
+--- /dev/null
++++ b/app/src/main/java/com/nuvio/tv/ui/theme/LegacyChrome.kt
+@@ -0,0 +1,65 @@
++package com.nuvio.tv.ui.theme
++
++import androidx.compose.ui.graphics.Color
++import androidx.compose.ui.unit.dp
++
++/**
++ * Visual tokens from nuvio-native-legacy Glass UI (ctxmenu / plrui / notasui).
++ * Used when [NuvioTheme.isLegacyLook] is true.
++ */
++object LegacyChrome {
++    /** Solid island fill ≈ rgba(18,19,22,.98) / #121316 */
++    val Island = Color(0xFA121316)
++    /** Player disc / button rest fill ≈ #15161A */
++    val Disc = Color(0xF215161A)
++    val IslandBorder = Color.White.copy(alpha = 0.06f)
++    val FocusWash = Color.White.copy(alpha = 0.14f)
++    val RowRest = Color.White.copy(alpha = 0.04f)
++    /** Corner light wash used on solid islands */
++    val CornerLight = Color.White.copy(alpha = 0.04f)
++
++    val IslandRadius = 32.dp
++    val IslandPad = 14.dp
++    val RowRadius = 22.dp
++    val RowHeight = 56.dp
++    val RowGap = 4.dp
++    val IslandWidth = 420.dp
++
++    val PlayerDiscSize = 68.dp
++    val PlayerDiscGap = 12.dp
++    val PlayerBarHeight = 8.dp
++    val PlayerBarHeightFocused = 10.dp
++    val PlayerMargin = 48.dp
++
++    // notasui_cor_rampa stops (episode scores in tenths → 0..10)
++    private val Orange = Color(0xFFF08A4B)
++    private val Yellow = Color(0xFFE8C547)
++    private val Green = Color(0xFF43D39E)
++    private val Mint = Color(0xFFA9EAC0)
++
++    /** Continuous Legacy episode-score ramp (6.0 → orange … 9.0+ mint). */
++    fun episodeRatingColor(score: Double): Color {
++        val d = (score * 10.0).toInt().coerceIn(0, 100)
++        return when {
++            d <= 60 -> Orange
++            d < 73 -> lerp(Orange, Yellow, (d - 60) / 13f)
++            d < 79 -> lerp(Yellow, Green, (d - 73) / 6f)
++            else -> lerp(Green, Mint, ((d - 80) / 10f).coerceIn(0f, 1f))
++        }
++    }
++
++    fun episodeRatingTextColor(score: Double): Color {
++        // Yellow band needs dark ink for contrast on the chip.
++        return if (score in 7.0..<8.0) Color(0xFF1D1D1F) else Color.White
++    }
++
++    private fun lerp(a: Color, b: Color, t: Float): Color {
++        val x = t.coerceIn(0f, 1f)
++        return Color(
++            red = a.red + (b.red - a.red) * x,
++            green = a.green + (b.green - a.green) * x,
++            blue = a.blue + (b.blue - a.blue) * x,
++            alpha = a.alpha + (b.alpha - a.alpha) * x
++        )
++    }
++}
 -- 
 2.43.0
 
