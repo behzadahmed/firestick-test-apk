@@ -1,7 +1,7 @@
 From d774449df3b2b6edbeb26229ca2ac10be9b5a4c5 Mon Sep 17 00:00:00 2001
 From: Cursor Agent <cursoragent@cursor.com>
 Date: Mon, 7 Dec 2026 11:56:25 +0000
-Subject: [PATCH] Add Nuvio Legacy look: Legacy theme, Inter Display font,
+Subject: [PATCH 1/5] Add Nuvio Legacy look: Legacy theme, Inter Display font,
  Legacy poster focus
 
 Legacy palette from nuvio-native-legacy src/layout.h (#0D0D0D canvas,
@@ -84,7 +84,7 @@ are the defaults for unset profiles; app is named Nuvio Legacy.
  create mode 100644 app/src/main/res/font/inter_display_regular.ttf
 
 diff --git a/app/src/debug/res/values/strings.xml b/app/src/debug/res/values/strings.xml
-index 484eadc..fea2dfc 100644
+index 484eadc48..fea2dfc63 100644
 --- a/app/src/debug/res/values/strings.xml
 +++ b/app/src/debug/res/values/strings.xml
 @@ -1,3 +1,3 @@
@@ -93,7 +93,7 @@ index 484eadc..fea2dfc 100644
 +    <string name="app_name">Nuvio Legacy Debug</string>
  </resources>
 diff --git a/app/src/main/java/com/nuvio/tv/MainActivity.kt b/app/src/main/java/com/nuvio/tv/MainActivity.kt
-index 68a69c5..9b231ec 100644
+index 68a69c5ee..9b231ec47 100644
 --- a/app/src/main/java/com/nuvio/tv/MainActivity.kt
 +++ b/app/src/main/java/com/nuvio/tv/MainActivity.kt
 @@ -261,10 +261,10 @@ data class DrawerItem(
@@ -119,7 +119,7 @@ index 68a69c5..9b231ec 100644
                          memberAccess = themeAndAccess.second,
                          font = font,
 diff --git a/app/src/main/java/com/nuvio/tv/data/local/ThemeDataStore.kt b/app/src/main/java/com/nuvio/tv/data/local/ThemeDataStore.kt
-index e08ca47..5b7598f 100644
+index e08ca47db..5b7598f81 100644
 --- a/app/src/main/java/com/nuvio/tv/data/local/ThemeDataStore.kt
 +++ b/app/src/main/java/com/nuvio/tv/data/local/ThemeDataStore.kt
 @@ -61,7 +61,7 @@ class ThemeDataStore @Inject constructor(
@@ -132,7 +132,7 @@ index e08ca47..5b7598f 100644
                  AppFont.valueOf(fontName)
              } catch (e: IllegalArgumentException) {
 diff --git a/app/src/main/java/com/nuvio/tv/domain/model/AppFont.kt b/app/src/main/java/com/nuvio/tv/domain/model/AppFont.kt
-index 96f5216..29dee9a 100644
+index 96f52165a..29dee9a28 100644
 --- a/app/src/main/java/com/nuvio/tv/domain/model/AppFont.kt
 +++ b/app/src/main/java/com/nuvio/tv/domain/model/AppFont.kt
 @@ -5,5 +5,6 @@ enum class AppFont(val displayName: String) {
@@ -144,7 +144,7 @@ index 96f5216..29dee9a 100644
 +    INTER_DISPLAY("Inter Display")
  }
 diff --git a/app/src/main/java/com/nuvio/tv/domain/model/AppTheme.kt b/app/src/main/java/com/nuvio/tv/domain/model/AppTheme.kt
-index 3d84c97..14ad15b 100644
+index 3d84c9715..14ad15b7e 100644
 --- a/app/src/main/java/com/nuvio/tv/domain/model/AppTheme.kt
 +++ b/app/src/main/java/com/nuvio/tv/domain/model/AppTheme.kt
 @@ -15,5 +15,9 @@ enum class AppTheme(val displayName: String) {
@@ -159,7 +159,7 @@ index 3d84c97..14ad15b 100644
 +/** Themes whose glass and accents stay achromatic instead of following artwork colour. */
 +val AppTheme.isNeutral: Boolean get() = this == AppTheme.GLASS || this == AppTheme.LEGACY
 diff --git a/app/src/main/java/com/nuvio/tv/domain/model/SubtitleFont.kt b/app/src/main/java/com/nuvio/tv/domain/model/SubtitleFont.kt
-index 40786a5..81fe931 100644
+index 40786a58c..81fe93102 100644
 --- a/app/src/main/java/com/nuvio/tv/domain/model/SubtitleFont.kt
 +++ b/app/src/main/java/com/nuvio/tv/domain/model/SubtitleFont.kt
 @@ -7,6 +7,7 @@ enum class SubtitleFont(val displayName: String, val appFont: AppFont? = null) {
@@ -171,7 +171,7 @@ index 40786a5..81fe931 100644
      MONTSERRAT("Montserrat"),
      NOTO_SANS_SEMIBOLD("Noto Sans Semi-Bold"),
 diff --git a/app/src/main/java/com/nuvio/tv/domain/model/ThemeAccess.kt b/app/src/main/java/com/nuvio/tv/domain/model/ThemeAccess.kt
-index 779ffa2..00b82c8 100644
+index 779ffa29b..00b82c81b 100644
 --- a/app/src/main/java/com/nuvio/tv/domain/model/ThemeAccess.kt
 +++ b/app/src/main/java/com/nuvio/tv/domain/model/ThemeAccess.kt
 @@ -28,7 +28,7 @@ fun resolveAppTheme(
@@ -184,7 +184,7 @@ index 779ffa2..00b82c8 100644
      return if (selectedTheme in availableAppThemes(entitlements)) {
          selectedTheme
 diff --git a/app/src/main/java/com/nuvio/tv/ui/brand/ArcPalette.kt b/app/src/main/java/com/nuvio/tv/ui/brand/ArcPalette.kt
-index f867ec8..9b07745 100644
+index f867ec8fb..9b07745ed 100644
 --- a/app/src/main/java/com/nuvio/tv/ui/brand/ArcPalette.kt
 +++ b/app/src/main/java/com/nuvio/tv/ui/brand/ArcPalette.kt
 @@ -83,6 +83,8 @@ class ArcPalette private constructor(val key: String, private val stops: IntArra
@@ -205,7 +205,7 @@ index f867ec8..9b07745 100644
      }
  }
 diff --git a/app/src/main/java/com/nuvio/tv/ui/components/ContentCard.kt b/app/src/main/java/com/nuvio/tv/ui/components/ContentCard.kt
-index c941772..2a8f056 100644
+index c941772dc..2a8f0569a 100644
 --- a/app/src/main/java/com/nuvio/tv/ui/components/ContentCard.kt
 +++ b/app/src/main/java/com/nuvio/tv/ui/components/ContentCard.kt
 @@ -119,6 +119,8 @@ fun ContentCard(
@@ -253,7 +253,7 @@ index c941772..2a8f056 100644
 +/** Nuvio Legacy scales a focused poster by 14%; 1.10 keeps neighbours clear in Arc's row spacing. */
 +private const val LEGACY_POSTER_FOCUS_SCALE = 1.10f
 diff --git a/app/src/main/java/com/nuvio/tv/ui/screens/player/SubtitleFonts.kt b/app/src/main/java/com/nuvio/tv/ui/screens/player/SubtitleFonts.kt
-index f5fbbc7..32d737e 100644
+index f5fbbc76f..32d737ec5 100644
 --- a/app/src/main/java/com/nuvio/tv/ui/screens/player/SubtitleFonts.kt
 +++ b/app/src/main/java/com/nuvio/tv/ui/screens/player/SubtitleFonts.kt
 @@ -27,6 +27,7 @@ internal fun AppFont.fontResource(): Int = when (this) {
@@ -281,7 +281,7 @@ index f5fbbc7..32d737e 100644
      SubtitleFont.NOTO_SANS_SEMIBOLD -> 1.519
      SubtitleFont.ASAP_CONDENSED -> 1.319
 diff --git a/app/src/main/java/com/nuvio/tv/ui/screens/settings/ThemeSettingsScreen.kt b/app/src/main/java/com/nuvio/tv/ui/screens/settings/ThemeSettingsScreen.kt
-index 1b75dcf..3044a38 100644
+index 1b75dcf33..3044a38a8 100644
 --- a/app/src/main/java/com/nuvio/tv/ui/screens/settings/ThemeSettingsScreen.kt
 +++ b/app/src/main/java/com/nuvio/tv/ui/screens/settings/ThemeSettingsScreen.kt
 @@ -191,7 +191,7 @@ fun ThemeSettingsContent(
@@ -300,7 +300,7 @@ index 1b75dcf..3044a38 100644
 +    AppTheme.LEGACY -> stringResource(R.string.theme_color_legacy)
  }
 diff --git a/app/src/main/java/com/nuvio/tv/ui/screens/settings/ThemeSettingsViewModel.kt b/app/src/main/java/com/nuvio/tv/ui/screens/settings/ThemeSettingsViewModel.kt
-index 45bfad9..9730309 100644
+index 45bfad97d..973030945 100644
 --- a/app/src/main/java/com/nuvio/tv/ui/screens/settings/ThemeSettingsViewModel.kt
 +++ b/app/src/main/java/com/nuvio/tv/ui/screens/settings/ThemeSettingsViewModel.kt
 @@ -31,12 +31,12 @@ import javax.inject.Inject
@@ -328,7 +328,7 @@ index 45bfad9..9730309 100644
                              customThemeGradientEnabled = gradientEnabled,
                              availableThemes = availableThemes
 diff --git a/app/src/main/java/com/nuvio/tv/ui/theme/ThemeColors.kt b/app/src/main/java/com/nuvio/tv/ui/theme/ThemeColors.kt
-index a8e8fe9..6e7877d 100644
+index a8e8fe9e6..6e7877d94 100644
 --- a/app/src/main/java/com/nuvio/tv/ui/theme/ThemeColors.kt
 +++ b/app/src/main/java/com/nuvio/tv/ui/theme/ThemeColors.kt
 @@ -108,6 +108,28 @@ object ThemeColors {
@@ -369,7 +369,7 @@ index a8e8fe9..6e7877d 100644
      }
  }
 diff --git a/app/src/main/java/com/nuvio/tv/ui/theme/Type.kt b/app/src/main/java/com/nuvio/tv/ui/theme/Type.kt
-index 427da48..bcf4785 100644
+index 427da486f..bcf4785d5 100644
 --- a/app/src/main/java/com/nuvio/tv/ui/theme/Type.kt
 +++ b/app/src/main/java/com/nuvio/tv/ui/theme/Type.kt
 @@ -55,7 +55,16 @@ val SourceSans3Family = FontFamily(
@@ -390,7 +390,7 @@ index 427da48..bcf4785 100644
      AppFont.DM_SANS -> DMSansFamily
      AppFont.OPEN_SANS -> OpenSansFamily
 diff --git a/app/src/main/java/com/nuvio/tv/ui/v2/appearance/V2Accent.kt b/app/src/main/java/com/nuvio/tv/ui/v2/appearance/V2Accent.kt
-index f0e4141..efa9545 100644
+index f0e4141bb..efa9545ef 100644
 --- a/app/src/main/java/com/nuvio/tv/ui/v2/appearance/V2Accent.kt
 +++ b/app/src/main/java/com/nuvio/tv/ui/v2/appearance/V2Accent.kt
 @@ -1,5 +1,6 @@
@@ -410,7 +410,7 @@ index f0e4141..efa9545 100644
      // Fixed-theme surfaces do not use this animated value. Reading it anyway made
      // every surface recompose on each artwork-colour frame, including cached rows.
 diff --git a/app/src/main/java/com/nuvio/tv/ui/v2/appearance/V2Atmosphere.kt b/app/src/main/java/com/nuvio/tv/ui/v2/appearance/V2Atmosphere.kt
-index 3aa8bfe..6d11f68 100644
+index 3aa8bfee1..6d11f68b2 100644
 --- a/app/src/main/java/com/nuvio/tv/ui/v2/appearance/V2Atmosphere.kt
 +++ b/app/src/main/java/com/nuvio/tv/ui/v2/appearance/V2Atmosphere.kt
 @@ -1,5 +1,6 @@
@@ -430,7 +430,7 @@ index 3aa8bfe..6d11f68 100644
      val accent = if (neutral) Color(0xFF899198) else NuvioTheme.colors.Secondary
      val context = LocalContext.current
 diff --git a/app/src/main/java/com/nuvio/tv/ui/v2/appearance/V2Palette.kt b/app/src/main/java/com/nuvio/tv/ui/v2/appearance/V2Palette.kt
-index 044b67a..36cc5ac 100644
+index 044b67aad..36cc5ace3 100644
 --- a/app/src/main/java/com/nuvio/tv/ui/v2/appearance/V2Palette.kt
 +++ b/app/src/main/java/com/nuvio/tv/ui/v2/appearance/V2Palette.kt
 @@ -7,6 +7,8 @@ import com.nuvio.tv.ui.theme.ThemeColorPalette
@@ -443,7 +443,7 @@ index 044b67a..36cc5ac 100644
      val palette = accent.copy(
          background = if (cinematic) Color(0xFF0B1119) else Color(0xFF03080D),
 diff --git a/app/src/main/java/com/nuvio/tv/ui/v2/components/NuvioFocusSurface.kt b/app/src/main/java/com/nuvio/tv/ui/v2/components/NuvioFocusSurface.kt
-index 8b2c685..41d225f 100644
+index 8b2c685fd..41d225fe2 100644
 --- a/app/src/main/java/com/nuvio/tv/ui/v2/components/NuvioFocusSurface.kt
 +++ b/app/src/main/java/com/nuvio/tv/ui/v2/components/NuvioFocusSurface.kt
 @@ -1,5 +1,6 @@
@@ -473,7 +473,7 @@ index 8b2c685..41d225f 100644
      val focusColors = com.nuvio.tv.ui.v2.appearance.v2AccentColors(focus = true, override = accentOverride)
      val progress = animateFloatAsState(
 diff --git a/app/src/main/java/com/nuvio/tv/ui/v2/components/NuvioGlassSurface.kt b/app/src/main/java/com/nuvio/tv/ui/v2/components/NuvioGlassSurface.kt
-index d8fd359..779225c 100644
+index d8fd3596d..779225c05 100644
 --- a/app/src/main/java/com/nuvio/tv/ui/v2/components/NuvioGlassSurface.kt
 +++ b/app/src/main/java/com/nuvio/tv/ui/v2/components/NuvioGlassSurface.kt
 @@ -2,6 +2,7 @@
@@ -494,7 +494,7 @@ index d8fd359..779225c 100644
      // tint out of resting player surfaces; focus still uses the selected theme.
      val tintMode = if (neutralBackdrop || neutralGlass || playbackGlass) GlassTintMode.NEUTRAL
 diff --git a/app/src/main/java/com/nuvio/tv/ui/v2/components/V2Motion.kt b/app/src/main/java/com/nuvio/tv/ui/v2/components/V2Motion.kt
-index 56e22c5..7a7e523 100644
+index 56e22c58d..7a7e523ea 100644
 --- a/app/src/main/java/com/nuvio/tv/ui/v2/components/V2Motion.kt
 +++ b/app/src/main/java/com/nuvio/tv/ui/v2/components/V2Motion.kt
 @@ -15,6 +15,9 @@ object V2Motion {
@@ -12679,7 +12679,7 @@ literal 0
 HcmV?d00001
 
 diff --git a/app/src/main/res/values-ar/strings.xml b/app/src/main/res/values-ar/strings.xml
-index 4d151d1..e62be34 100644
+index 4d151d14a..e62be341e 100644
 --- a/app/src/main/res/values-ar/strings.xml
 +++ b/app/src/main/res/values-ar/strings.xml
 @@ -1,5 +1,5 @@
@@ -12690,7 +12690,7 @@ index 4d151d1..e62be34 100644
      <string name="type_movies">أفلام</string>
      <string name="type_movie">فيلم</string>
 diff --git a/app/src/main/res/values-b+es+419/strings.xml b/app/src/main/res/values-b+es+419/strings.xml
-index fa27d0f..21f12e7 100644
+index fa27d0f4a..21f12e725 100644
 --- a/app/src/main/res/values-b+es+419/strings.xml
 +++ b/app/src/main/res/values-b+es+419/strings.xml
 @@ -1,5 +1,5 @@
@@ -12701,7 +12701,7 @@ index fa27d0f..21f12e7 100644
      <string name="type_movie">Película</string>
      <string name="type_movies">Películas</string>
 diff --git a/app/src/main/res/values-b+sr+Latn/strings.xml b/app/src/main/res/values-b+sr+Latn/strings.xml
-index 3b65447..0ea9da0 100644
+index 3b654479e..0ea9da049 100644
 --- a/app/src/main/res/values-b+sr+Latn/strings.xml
 +++ b/app/src/main/res/values-b+sr+Latn/strings.xml
 @@ -1,5 +1,5 @@
@@ -12712,7 +12712,7 @@ index 3b65447..0ea9da0 100644
      <string name="type_movie">Film</string>
      <string name="type_movies">Filmovi</string>
 diff --git a/app/src/main/res/values-bg/strings.xml b/app/src/main/res/values-bg/strings.xml
-index 728b746..7a0626c 100644
+index 728b74681..7a0626c55 100644
 --- a/app/src/main/res/values-bg/strings.xml
 +++ b/app/src/main/res/values-bg/strings.xml
 @@ -1,5 +1,5 @@
@@ -12723,7 +12723,7 @@ index 728b746..7a0626c 100644
      <string name="type_movie">Филм</string>
      <string name="type_movies">Филми</string>
 diff --git a/app/src/main/res/values-bn/strings.xml b/app/src/main/res/values-bn/strings.xml
-index 9643c60..7ceeca7 100644
+index 9643c60c0..7ceeca72d 100644
 --- a/app/src/main/res/values-bn/strings.xml
 +++ b/app/src/main/res/values-bn/strings.xml
 @@ -1,6 +1,6 @@
@@ -12735,7 +12735,7 @@ index 9643c60..7ceeca7 100644
      <string name="type_movie">মুভি</string>
      <string name="type_movies">সিনেমা</string>
 diff --git a/app/src/main/res/values-bs/strings.xml b/app/src/main/res/values-bs/strings.xml
-index 99bb19c..5a6745e 100644
+index 99bb19c6c..5a6745eb9 100644
 --- a/app/src/main/res/values-bs/strings.xml
 +++ b/app/src/main/res/values-bs/strings.xml
 @@ -1,5 +1,5 @@
@@ -12746,7 +12746,7 @@ index 99bb19c..5a6745e 100644
      <string name="type_series">Serija</string>
      <string name="type_unknown">Nepoznato</string>
 diff --git a/app/src/main/res/values-cs/strings.xml b/app/src/main/res/values-cs/strings.xml
-index 7444eaa..f095873 100644
+index 7444eaad4..f095873ef 100644
 --- a/app/src/main/res/values-cs/strings.xml
 +++ b/app/src/main/res/values-cs/strings.xml
 @@ -1,5 +1,5 @@
@@ -12757,7 +12757,7 @@ index 7444eaa..f095873 100644
      <string name="type_movie">Film</string>
      <string name="type_movies">Filmy</string>
 diff --git a/app/src/main/res/values-da/strings.xml b/app/src/main/res/values-da/strings.xml
-index 76cd9a4..d4f7688 100644
+index 76cd9a4a4..d4f7688d4 100644
 --- a/app/src/main/res/values-da/strings.xml
 +++ b/app/src/main/res/values-da/strings.xml
 @@ -1,5 +1,5 @@
@@ -12768,7 +12768,7 @@ index 76cd9a4..d4f7688 100644
      <string name="type_movie">Film</string>
      <string name="type_movies">Film</string>
 diff --git a/app/src/main/res/values-de/strings.xml b/app/src/main/res/values-de/strings.xml
-index 6e0d109..bbaf636 100644
+index 6e0d109bf..bbaf6367c 100644
 --- a/app/src/main/res/values-de/strings.xml
 +++ b/app/src/main/res/values-de/strings.xml
 @@ -1,5 +1,5 @@
@@ -12779,7 +12779,7 @@ index 6e0d109..bbaf636 100644
      <string name="type_movie">Film</string>
      <string name="type_movies">Movies</string>
 diff --git a/app/src/main/res/values-el/strings.xml b/app/src/main/res/values-el/strings.xml
-index 7d371ed..f7af4a0 100644
+index 7d371edda..f7af4a062 100644
 --- a/app/src/main/res/values-el/strings.xml
 +++ b/app/src/main/res/values-el/strings.xml
 @@ -1,5 +1,5 @@
@@ -12790,7 +12790,7 @@ index 7d371ed..f7af4a0 100644
    <string name="type_movie">Ταινία</string>
    <string name="type_movies">Ταινίες</string>
 diff --git a/app/src/main/res/values-es/strings.xml b/app/src/main/res/values-es/strings.xml
-index f8829a5..d3b4fbc 100644
+index f8829a5d9..d3b4fbcf3 100644
 --- a/app/src/main/res/values-es/strings.xml
 +++ b/app/src/main/res/values-es/strings.xml
 @@ -1,6 +1,6 @@
@@ -12802,7 +12802,7 @@ index f8829a5..d3b4fbc 100644
      <string name="type_movie">Película</string>
      <string name="type_movies">Películas</string>
 diff --git a/app/src/main/res/values-fr/strings.xml b/app/src/main/res/values-fr/strings.xml
-index c4e52bd..555643c 100644
+index c4e52bd04..555643c96 100644
 --- a/app/src/main/res/values-fr/strings.xml
 +++ b/app/src/main/res/values-fr/strings.xml
 @@ -1,5 +1,5 @@
@@ -12813,7 +12813,7 @@ index c4e52bd..555643c 100644
      <string name="type_movie">Film</string>
      <string name="type_movies">Films</string>
 diff --git a/app/src/main/res/values-hi/strings.xml b/app/src/main/res/values-hi/strings.xml
-index 5ba2f06..3cc7d4a 100644
+index 5ba2f06a7..3cc7d4a7d 100644
 --- a/app/src/main/res/values-hi/strings.xml
 +++ b/app/src/main/res/values-hi/strings.xml
 @@ -1,5 +1,5 @@
@@ -12824,7 +12824,7 @@ index 5ba2f06..3cc7d4a 100644
      <string name="type_series">सीरीज़</string>
      <string name="type_unknown">अज्ञात</string>
 diff --git a/app/src/main/res/values-hr/strings.xml b/app/src/main/res/values-hr/strings.xml
-index 4c7453b..0865e93 100644
+index 4c7453b30..0865e9323 100644
 --- a/app/src/main/res/values-hr/strings.xml
 +++ b/app/src/main/res/values-hr/strings.xml
 @@ -1,6 +1,6 @@
@@ -12836,7 +12836,7 @@ index 4c7453b..0865e93 100644
      <string name="type_movie">Film</string>
      <string name="type_movies">Filmovi</string>
 diff --git a/app/src/main/res/values-hu/strings.xml b/app/src/main/res/values-hu/strings.xml
-index cb869dc..d3e9da0 100644
+index cb869dc15..d3e9da037 100644
 --- a/app/src/main/res/values-hu/strings.xml
 +++ b/app/src/main/res/values-hu/strings.xml
 @@ -1,6 +1,6 @@
@@ -12848,7 +12848,7 @@ index cb869dc..d3e9da0 100644
      <string name="type_movie">Film</string>
      <string name="type_movies">Filmek</string>
 diff --git a/app/src/main/res/values-in/strings.xml b/app/src/main/res/values-in/strings.xml
-index 59e1b51..175915b 100644
+index 59e1b5142..175915be2 100644
 --- a/app/src/main/res/values-in/strings.xml
 +++ b/app/src/main/res/values-in/strings.xml
 @@ -1,5 +1,5 @@
@@ -12859,7 +12859,7 @@ index 59e1b51..175915b 100644
      <string name="type_movie">Film</string>
      <string name="type_movies">Film</string>
 diff --git a/app/src/main/res/values-it/strings.xml b/app/src/main/res/values-it/strings.xml
-index 63071b1..47239b5 100644
+index 63071b1ef..47239b5c2 100644
 --- a/app/src/main/res/values-it/strings.xml
 +++ b/app/src/main/res/values-it/strings.xml
 @@ -1,5 +1,5 @@
@@ -12870,7 +12870,7 @@ index 63071b1..47239b5 100644
  <string name="type_movie">Film</string>
  <string name="type_movies">Film</string>
 diff --git a/app/src/main/res/values-iw/strings.xml b/app/src/main/res/values-iw/strings.xml
-index c768a33..b611469 100644
+index c768a33e4..b61146911 100644
 --- a/app/src/main/res/values-iw/strings.xml
 +++ b/app/src/main/res/values-iw/strings.xml
 @@ -1,5 +1,5 @@
@@ -12881,7 +12881,7 @@ index c768a33..b611469 100644
      <string name="type_movie">סרט</string>
      <string name="type_movies">סרטים</string>
 diff --git a/app/src/main/res/values-ja/strings.xml b/app/src/main/res/values-ja/strings.xml
-index 84e724c..3148759 100644
+index 84e724c58..3148759fb 100644
 --- a/app/src/main/res/values-ja/strings.xml
 +++ b/app/src/main/res/values-ja/strings.xml
 @@ -1,5 +1,5 @@
@@ -12892,7 +12892,7 @@ index 84e724c..3148759 100644
      <string name="type_movie">映画</string>
      <string name="type_movies">映画</string>
 diff --git a/app/src/main/res/values-lt/strings.xml b/app/src/main/res/values-lt/strings.xml
-index 0c6f5b3..4675080 100644
+index 0c6f5b3be..467508030 100644
 --- a/app/src/main/res/values-lt/strings.xml
 +++ b/app/src/main/res/values-lt/strings.xml
 @@ -1,5 +1,5 @@
@@ -12903,7 +12903,7 @@ index 0c6f5b3..4675080 100644
      <string name="type_series">Serialas</string>
      <string name="type_unknown">Nežinoma</string>
 diff --git a/app/src/main/res/values-nl/strings.xml b/app/src/main/res/values-nl/strings.xml
-index f99dc62..9046043 100644
+index f99dc6297..9046043c1 100644
 --- a/app/src/main/res/values-nl/strings.xml
 +++ b/app/src/main/res/values-nl/strings.xml
 @@ -1,5 +1,5 @@
@@ -12914,7 +12914,7 @@ index f99dc62..9046043 100644
      <string name="type_movie">Film</string>
      <string name="type_movies">Films</string>
 diff --git a/app/src/main/res/values-no/strings.xml b/app/src/main/res/values-no/strings.xml
-index d3ebcbe..863259d 100644
+index d3ebcbe0c..863259dd3 100644
 --- a/app/src/main/res/values-no/strings.xml
 +++ b/app/src/main/res/values-no/strings.xml
 @@ -1,5 +1,5 @@
@@ -12925,7 +12925,7 @@ index d3ebcbe..863259d 100644
      <string name="type_series">Serie</string>
      <string name="type_unknown">Ukjent</string>
 diff --git a/app/src/main/res/values-pl/strings.xml b/app/src/main/res/values-pl/strings.xml
-index d5e113a..f52e08a 100644
+index d5e113ab5..f52e08abe 100644
 --- a/app/src/main/res/values-pl/strings.xml
 +++ b/app/src/main/res/values-pl/strings.xml
 @@ -1447,7 +1447,7 @@
@@ -12938,7 +12938,7 @@ index d5e113a..f52e08a 100644
  
      <string name="cd_play">Odtwórz</string>
 diff --git a/app/src/main/res/values-pt-rBR/strings.xml b/app/src/main/res/values-pt-rBR/strings.xml
-index 9316d64..e49a5aa 100644
+index 9316d648a..e49a5aa98 100644
 --- a/app/src/main/res/values-pt-rBR/strings.xml
 +++ b/app/src/main/res/values-pt-rBR/strings.xml
 @@ -1,5 +1,5 @@
@@ -12949,7 +12949,7 @@ index 9316d64..e49a5aa 100644
      <string name="type_movie">Filme</string>
      <string name="type_movies">Filmes</string>
 diff --git a/app/src/main/res/values-pt-rPT/strings.xml b/app/src/main/res/values-pt-rPT/strings.xml
-index 3b6c27d..d45744b 100644
+index 3b6c27d86..d45744b09 100644
 --- a/app/src/main/res/values-pt-rPT/strings.xml
 +++ b/app/src/main/res/values-pt-rPT/strings.xml
 @@ -1,5 +1,5 @@
@@ -12960,7 +12960,7 @@ index 3b6c27d..d45744b 100644
      <string name="type_movie">Filme</string>
      <string name="type_movies">Filmes</string>
 diff --git a/app/src/main/res/values-ro/strings.xml b/app/src/main/res/values-ro/strings.xml
-index 013d5f7..7360749 100644
+index 013d5f7fb..7360749eb 100644
 --- a/app/src/main/res/values-ro/strings.xml
 +++ b/app/src/main/res/values-ro/strings.xml
 @@ -1,5 +1,5 @@
@@ -12971,7 +12971,7 @@ index 013d5f7..7360749 100644
      <string name="type_series">Serial</string>
  
 diff --git a/app/src/main/res/values-ru/strings.xml b/app/src/main/res/values-ru/strings.xml
-index 4147938..1349cbd 100644
+index 414793894..1349cbd42 100644
 --- a/app/src/main/res/values-ru/strings.xml
 +++ b/app/src/main/res/values-ru/strings.xml
 @@ -1,5 +1,5 @@
@@ -12982,7 +12982,7 @@ index 4147938..1349cbd 100644
      <string name="type_series">Сериал</string>
      <string name="type_unknown">Неизвестно</string>
 diff --git a/app/src/main/res/values-sk/strings.xml b/app/src/main/res/values-sk/strings.xml
-index 81602f1..d761632 100644
+index 81602f16b..d76163226 100644
 --- a/app/src/main/res/values-sk/strings.xml
 +++ b/app/src/main/res/values-sk/strings.xml
 @@ -1,5 +1,5 @@
@@ -12993,7 +12993,7 @@ index 81602f1..d761632 100644
      <string name="type_movie">Film</string>
      <string name="type_movies">Filmy</string>
 diff --git a/app/src/main/res/values-sl/strings.xml b/app/src/main/res/values-sl/strings.xml
-index e37eb96..a531cbe 100644
+index e37eb9627..a531cbe6e 100644
 --- a/app/src/main/res/values-sl/strings.xml
 +++ b/app/src/main/res/values-sl/strings.xml
 @@ -1,5 +1,5 @@
@@ -13004,7 +13004,7 @@ index e37eb96..a531cbe 100644
      <string name="type_movie">Film</string>
      <string name="type_movies">Filmi</string>
 diff --git a/app/src/main/res/values-sq/strings.xml b/app/src/main/res/values-sq/strings.xml
-index b67c978..0b1789a 100644
+index b67c97800..0b1789af7 100644
 --- a/app/src/main/res/values-sq/strings.xml
 +++ b/app/src/main/res/values-sq/strings.xml
 @@ -1,5 +1,5 @@
@@ -13015,7 +13015,7 @@ index b67c978..0b1789a 100644
      <string name="type_movie">Film</string>
      <string name="type_movies">Filma</string>
 diff --git a/app/src/main/res/values-sv/strings.xml b/app/src/main/res/values-sv/strings.xml
-index d770602..a1fdb97 100644
+index d77060254..a1fdb976f 100644
 --- a/app/src/main/res/values-sv/strings.xml
 +++ b/app/src/main/res/values-sv/strings.xml
 @@ -1241,7 +1241,7 @@
@@ -13028,7 +13028,7 @@ index d770602..a1fdb97 100644
      <!-- WebConfigServers -->
      <string name="web_manage_addons_title">Hantera tillägg</string>
 diff --git a/app/src/main/res/values-ta/strings.xml b/app/src/main/res/values-ta/strings.xml
-index 72090db..d357052 100644
+index 72090dbd2..d357052fe 100644
 --- a/app/src/main/res/values-ta/strings.xml
 +++ b/app/src/main/res/values-ta/strings.xml
 @@ -1,5 +1,5 @@
@@ -13039,7 +13039,7 @@ index 72090db..d357052 100644
      <string name="type_movie">திரைப்படம்</string>
      <string name="type_movies">திரைப்படங்கள்</string>
 diff --git a/app/src/main/res/values-tr/strings.xml b/app/src/main/res/values-tr/strings.xml
-index 413da77..90a57ee 100644
+index 413da7702..90a57ee5c 100644
 --- a/app/src/main/res/values-tr/strings.xml
 +++ b/app/src/main/res/values-tr/strings.xml
 @@ -1,5 +1,5 @@
@@ -13050,7 +13050,7 @@ index 413da77..90a57ee 100644
      <string name="type_movie">Film</string>
      <string name="type_movies">Filmler</string>
 diff --git a/app/src/main/res/values-uk/strings.xml b/app/src/main/res/values-uk/strings.xml
-index 83a0f8d..e8453a4 100644
+index 83a0f8db5..e8453a497 100644
 --- a/app/src/main/res/values-uk/strings.xml
 +++ b/app/src/main/res/values-uk/strings.xml
 @@ -1,6 +1,6 @@
@@ -13062,7 +13062,7 @@ index 83a0f8d..e8453a4 100644
      <string name="type_movie">Фільм</string>
      <string name="type_movies">Фільми</string>
 diff --git a/app/src/main/res/values-vi/strings.xml b/app/src/main/res/values-vi/strings.xml
-index 9df17b2..519813f 100644
+index 9df17b292..519813fc6 100644
 --- a/app/src/main/res/values-vi/strings.xml
 +++ b/app/src/main/res/values-vi/strings.xml
 @@ -1,5 +1,5 @@
@@ -13073,7 +13073,7 @@ index 9df17b2..519813f 100644
      <string name="type_movie">Phim</string>
      <string name="type_movies">Phim</string>
 diff --git a/app/src/main/res/values-zh-rCN/strings.xml b/app/src/main/res/values-zh-rCN/strings.xml
-index af66a02..8f78dad 100644
+index af66a02af..8f78dadb0 100644
 --- a/app/src/main/res/values-zh-rCN/strings.xml
 +++ b/app/src/main/res/values-zh-rCN/strings.xml
 @@ -1,5 +1,5 @@
@@ -13084,7 +13084,7 @@ index af66a02..8f78dad 100644
      <string name="type_movie">电影</string>
      <string name="type_movies">电影</string>
 diff --git a/app/src/main/res/values-zh-rTW/strings.xml b/app/src/main/res/values-zh-rTW/strings.xml
-index 36d947d..82763ec 100644
+index 36d947dbe..82763ec45 100644
 --- a/app/src/main/res/values-zh-rTW/strings.xml
 +++ b/app/src/main/res/values-zh-rTW/strings.xml
 @@ -1,5 +1,5 @@
@@ -13095,7 +13095,7 @@ index 36d947d..82763ec 100644
      <string name="type_movie">電影</string>
      <string name="type_movies">電影</string>
 diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
-index 7d6692f..5f0e406 100644
+index 7d6692f32..5f0e40643 100644
 --- a/app/src/main/res/values/strings.xml
 +++ b/app/src/main/res/values/strings.xml
 @@ -1,5 +1,5 @@
@@ -13114,7 +13114,7 @@ index 7d6692f..5f0e406 100644
      <string name="v2_control_external">External player</string>
      <string name="v2_glass_preset">Glass preset</string>
 diff --git a/app/src/test/java/com/nuvio/tv/data/local/SubtitleAppearancePreferencesTest.kt b/app/src/test/java/com/nuvio/tv/data/local/SubtitleAppearancePreferencesTest.kt
-index 493b56e..a1de308 100644
+index 493b56eb1..a1de30882 100644
 --- a/app/src/test/java/com/nuvio/tv/data/local/SubtitleAppearancePreferencesTest.kt
 +++ b/app/src/test/java/com/nuvio/tv/data/local/SubtitleAppearancePreferencesTest.kt
 @@ -81,7 +81,7 @@ class SubtitleAppearancePreferencesTest {
@@ -13143,7 +13143,7 @@ index 493b56e..a1de308 100644
          theme.setFont(AppFont.ATKINSON_HYPERLEGIBLE_NEXT)
          assertEquals(SubtitleFont.ASAP_CONDENSED, player.playerSettings.first().subtitleStyle.font)
 diff --git a/app/src/test/java/com/nuvio/tv/data/local/ThemeProfileDefaultsTest.kt b/app/src/test/java/com/nuvio/tv/data/local/ThemeProfileDefaultsTest.kt
-index 25d947b..56e5e59 100644
+index 25d947b1d..56e5e5992 100644
 --- a/app/src/test/java/com/nuvio/tv/data/local/ThemeProfileDefaultsTest.kt
 +++ b/app/src/test/java/com/nuvio/tv/data/local/ThemeProfileDefaultsTest.kt
 @@ -11,7 +11,7 @@ import org.junit.Assert.*
@@ -13173,7 +13173,7 @@ index 25d947b..56e5e59 100644
          assertTrue(first.value.asMap().isEmpty())
      }
 diff --git a/app/src/test/java/com/nuvio/tv/domain/model/ThemeAccessTest.kt b/app/src/test/java/com/nuvio/tv/domain/model/ThemeAccessTest.kt
-index 4fee696..62f1388 100644
+index 4fee696c4..62f1388fa 100644
 --- a/app/src/test/java/com/nuvio/tv/domain/model/ThemeAccessTest.kt
 +++ b/app/src/test/java/com/nuvio/tv/domain/model/ThemeAccessTest.kt
 @@ -12,7 +12,7 @@ class ThemeAccessTest {
@@ -13213,7 +13213,7 @@ index 4fee696..62f1388 100644
  
      @Test
 diff --git a/app/src/test/java/com/nuvio/tv/ui/screens/player/SubtitleEdgePresentationTest.kt b/app/src/test/java/com/nuvio/tv/ui/screens/player/SubtitleEdgePresentationTest.kt
-index ec734b6..d36c24a 100644
+index ec734b632..d36c24ac3 100644
 --- a/app/src/test/java/com/nuvio/tv/ui/screens/player/SubtitleEdgePresentationTest.kt
 +++ b/app/src/test/java/com/nuvio/tv/ui/screens/player/SubtitleEdgePresentationTest.kt
 @@ -66,7 +66,7 @@ class SubtitleEdgePresentationTest {
@@ -13226,7 +13226,7 @@ index ec734b6..d36c24a 100644
          assertEquals("SourceSans3VF", SubtitleFont.SOURCE_SANS_3.mpvFontName(false))
          assertEquals("Atkinson Hyperlegible Next", SubtitleFont.ATKINSON_HYPERLEGIBLE_NEXT.mpvFontName(false))
 diff --git a/app/src/test/java/com/nuvio/tv/ui/screens/player/SubtitleFontFilesTest.kt b/app/src/test/java/com/nuvio/tv/ui/screens/player/SubtitleFontFilesTest.kt
-index 597e594..4dff585 100644
+index 597e59448..4dff5855b 100644
 --- a/app/src/test/java/com/nuvio/tv/ui/screens/player/SubtitleFontFilesTest.kt
 +++ b/app/src/test/java/com/nuvio/tv/ui/screens/player/SubtitleFontFilesTest.kt
 @@ -43,7 +43,7 @@ class SubtitleFontFilesTest {
@@ -13239,7 +13239,7 @@ index 597e594..4dff585 100644
          assertEquals(AppFont.entries.map { it.name }, SubtitleFont.entries.mapNotNull { it.appFont?.name })
          for (font in AppFont.entries) assertEquals(font.name, SubtitleFont.entries.single { it.appFont == font }.name)
 diff --git a/app/src/test/java/com/nuvio/tv/ui/v2/appearance/V2PaletteTest.kt b/app/src/test/java/com/nuvio/tv/ui/v2/appearance/V2PaletteTest.kt
-index 9a9f105..fcea4eb 100644
+index 9a9f105b9..fcea4ebfc 100644
 --- a/app/src/test/java/com/nuvio/tv/ui/v2/appearance/V2PaletteTest.kt
 +++ b/app/src/test/java/com/nuvio/tv/ui/v2/appearance/V2PaletteTest.kt
 @@ -28,6 +28,14 @@ class V2PaletteTest {
@@ -13258,7 +13258,7 @@ index 9a9f105..fcea4eb 100644
      fun `style selection changes the background without replacing the selected accent`() {
          val accent = ThemeColors.getColorPalette(AppTheme.WHITE)
 diff --git a/app/src/test/java/com/nuvio/tv/ui/v2/components/ClearGlassThemeTest.kt b/app/src/test/java/com/nuvio/tv/ui/v2/components/ClearGlassThemeTest.kt
-index 897aeb6..7f12cba 100644
+index 897aeb699..7f12cbac2 100644
 --- a/app/src/test/java/com/nuvio/tv/ui/v2/components/ClearGlassThemeTest.kt
 +++ b/app/src/test/java/com/nuvio/tv/ui/v2/components/ClearGlassThemeTest.kt
 @@ -25,7 +25,9 @@ class ClearGlassThemeTest {
@@ -13272,6 +13272,1256 @@ index 897aeb6..7f12cba 100644
                      assertEquals(v2Palette(original, appearance), result)
                  } else {
                      listOf(result.background, result.surface, result.panel, result.field,
+-- 
+2.43.0
+
+
+From 25388557b82ef06a05aa30489a9d3c02ce9ad619 Mon Sep 17 00:00:00 2001
+From: Cursor Agent <cursoragent@cursor.com>
+Date: Mon, 7 Dec 2026 13:01:55 +0000
+Subject: [PATCH 2/5] Rename launcher to Nuvio Legacy Arc; package suffix
+ .legacyarc for Fire Stick sideload
+
+---
+ app/src/debug/res/values/strings.xml          | 2 +-
+ app/src/main/res/values-ar/strings.xml        | 2 +-
+ app/src/main/res/values-b+es+419/strings.xml  | 2 +-
+ app/src/main/res/values-b+sr+Latn/strings.xml | 2 +-
+ app/src/main/res/values-bg/strings.xml        | 2 +-
+ app/src/main/res/values-bn/strings.xml        | 2 +-
+ app/src/main/res/values-bs/strings.xml        | 2 +-
+ app/src/main/res/values-cs/strings.xml        | 2 +-
+ app/src/main/res/values-da/strings.xml        | 2 +-
+ app/src/main/res/values-de/strings.xml        | 2 +-
+ app/src/main/res/values-el/strings.xml        | 2 +-
+ app/src/main/res/values-es/strings.xml        | 2 +-
+ app/src/main/res/values-fr/strings.xml        | 2 +-
+ app/src/main/res/values-hi/strings.xml        | 2 +-
+ app/src/main/res/values-hr/strings.xml        | 2 +-
+ app/src/main/res/values-hu/strings.xml        | 2 +-
+ app/src/main/res/values-in/strings.xml        | 2 +-
+ app/src/main/res/values-it/strings.xml        | 2 +-
+ app/src/main/res/values-iw/strings.xml        | 2 +-
+ app/src/main/res/values-ja/strings.xml        | 2 +-
+ app/src/main/res/values-lt/strings.xml        | 2 +-
+ app/src/main/res/values-nl/strings.xml        | 2 +-
+ app/src/main/res/values-no/strings.xml        | 2 +-
+ app/src/main/res/values-pl/strings.xml        | 2 +-
+ app/src/main/res/values-pt-rBR/strings.xml    | 2 +-
+ app/src/main/res/values-pt-rPT/strings.xml    | 2 +-
+ app/src/main/res/values-ro/strings.xml        | 2 +-
+ app/src/main/res/values-ru/strings.xml        | 2 +-
+ app/src/main/res/values-sk/strings.xml        | 2 +-
+ app/src/main/res/values-sl/strings.xml        | 2 +-
+ app/src/main/res/values-sq/strings.xml        | 2 +-
+ app/src/main/res/values-sv/strings.xml        | 2 +-
+ app/src/main/res/values-ta/strings.xml        | 2 +-
+ app/src/main/res/values-tr/strings.xml        | 2 +-
+ app/src/main/res/values-uk/strings.xml        | 2 +-
+ app/src/main/res/values-vi/strings.xml        | 2 +-
+ app/src/main/res/values-zh-rCN/strings.xml    | 2 +-
+ app/src/main/res/values-zh-rTW/strings.xml    | 2 +-
+ app/src/main/res/values/strings.xml           | 2 +-
+ 39 files changed, 39 insertions(+), 39 deletions(-)
+
+diff --git a/app/src/debug/res/values/strings.xml b/app/src/debug/res/values/strings.xml
+index fea2dfc63..b34c53c86 100644
+--- a/app/src/debug/res/values/strings.xml
++++ b/app/src/debug/res/values/strings.xml
+@@ -1,3 +1,3 @@
+ <resources>
+-    <string name="app_name">Nuvio Legacy Debug</string>
++    <string name="app_name">Nuvio Legacy Arc</string>
+ </resources>
+diff --git a/app/src/main/res/values-ar/strings.xml b/app/src/main/res/values-ar/strings.xml
+index e62be341e..5745df7d1 100644
+--- a/app/src/main/res/values-ar/strings.xml
++++ b/app/src/main/res/values-ar/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-    <string name="app_name">Nuvio Legacy</string>
++    <string name="app_name">Nuvio Legacy Arc</string>
+     <string name="tv_channel_continue_watching">متابعة المشاهدة</string>
+     <string name="type_movies">أفلام</string>
+     <string name="type_movie">فيلم</string>
+diff --git a/app/src/main/res/values-b+es+419/strings.xml b/app/src/main/res/values-b+es+419/strings.xml
+index 21f12e725..c24c47135 100644
+--- a/app/src/main/res/values-b+es+419/strings.xml
++++ b/app/src/main/res/values-b+es+419/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-    <string name="app_name">Nuvio Legacy</string>
++    <string name="app_name">Nuvio Legacy Arc</string>
+     <string name="tv_channel_continue_watching">Seguir viendo</string>
+     <string name="type_movie">Película</string>
+     <string name="type_movies">Películas</string>
+diff --git a/app/src/main/res/values-b+sr+Latn/strings.xml b/app/src/main/res/values-b+sr+Latn/strings.xml
+index 0ea9da049..f4a9a12cd 100644
+--- a/app/src/main/res/values-b+sr+Latn/strings.xml
++++ b/app/src/main/res/values-b+sr+Latn/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-    <string name="app_name">Nuvio Legacy</string>
++    <string name="app_name">Nuvio Legacy Arc</string>
+     <string name="tv_channel_continue_watching">Nastavi gledanje</string>
+     <string name="type_movie">Film</string>
+     <string name="type_movies">Filmovi</string>
+diff --git a/app/src/main/res/values-bg/strings.xml b/app/src/main/res/values-bg/strings.xml
+index 7a0626c55..3fcf20cd5 100644
+--- a/app/src/main/res/values-bg/strings.xml
++++ b/app/src/main/res/values-bg/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-    <string name="app_name">Nuvio Legacy</string>
++    <string name="app_name">Nuvio Legacy Arc</string>
+     <string name="tv_channel_continue_watching">Продължи гледането</string>
+     <string name="type_movie">Филм</string>
+     <string name="type_movies">Филми</string>
+diff --git a/app/src/main/res/values-bn/strings.xml b/app/src/main/res/values-bn/strings.xml
+index 7ceeca72d..6c6d944ae 100644
+--- a/app/src/main/res/values-bn/strings.xml
++++ b/app/src/main/res/values-bn/strings.xml
+@@ -1,6 +1,6 @@
+ <?xml version='1.0' encoding='utf-8'?>
+ <resources>
+-    <string name="app_name">Nuvio Legacy</string>
++    <string name="app_name">Nuvio Legacy Arc</string>
+     <string name="tv_channel_continue_watching">দেখা চালিয়ে যান</string>
+     <string name="type_movie">মুভি</string>
+     <string name="type_movies">সিনেমা</string>
+diff --git a/app/src/main/res/values-bs/strings.xml b/app/src/main/res/values-bs/strings.xml
+index 5a6745eb9..ef69eb914 100644
+--- a/app/src/main/res/values-bs/strings.xml
++++ b/app/src/main/res/values-bs/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-    <string name="app_name">Nuvio Legacy</string>
++    <string name="app_name">Nuvio Legacy Arc</string>
+     <string name="type_movie">Film</string>
+     <string name="type_series">Serija</string>
+     <string name="type_unknown">Nepoznato</string>
+diff --git a/app/src/main/res/values-cs/strings.xml b/app/src/main/res/values-cs/strings.xml
+index f095873ef..e67e5ed02 100644
+--- a/app/src/main/res/values-cs/strings.xml
++++ b/app/src/main/res/values-cs/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-    <string name="app_name">Nuvio Legacy</string>
++    <string name="app_name">Nuvio Legacy Arc</string>
+     <string name="tv_channel_continue_watching">Pokračovat ve sledování</string>
+     <string name="type_movie">Film</string>
+     <string name="type_movies">Filmy</string>
+diff --git a/app/src/main/res/values-da/strings.xml b/app/src/main/res/values-da/strings.xml
+index d4f7688d4..05380f4ad 100644
+--- a/app/src/main/res/values-da/strings.xml
++++ b/app/src/main/res/values-da/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-    <string name="app_name">Nuvio Legacy</string>
++    <string name="app_name">Nuvio Legacy Arc</string>
+     <string name="tv_channel_continue_watching">Fortsæt med at se</string>
+     <string name="type_movie">Film</string>
+     <string name="type_movies">Film</string>
+diff --git a/app/src/main/res/values-de/strings.xml b/app/src/main/res/values-de/strings.xml
+index bbaf6367c..0eee7afdb 100644
+--- a/app/src/main/res/values-de/strings.xml
++++ b/app/src/main/res/values-de/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-    <string name="app_name">Nuvio Legacy</string>
++    <string name="app_name">Nuvio Legacy Arc</string>
+     <string name="tv_channel_continue_watching">Continue Watching</string>
+     <string name="type_movie">Film</string>
+     <string name="type_movies">Movies</string>
+diff --git a/app/src/main/res/values-el/strings.xml b/app/src/main/res/values-el/strings.xml
+index f7af4a062..1d5989cb5 100644
+--- a/app/src/main/res/values-el/strings.xml
++++ b/app/src/main/res/values-el/strings.xml
+@@ -1,5 +1,5 @@
+ ﻿<resources>
+-  <string name="app_name">Nuvio Legacy</string>
++  <string name="app_name">Nuvio Legacy Arc</string>
+   <string name="tv_channel_continue_watching">Συνέχεια παρακολούθησης</string>
+   <string name="type_movie">Ταινία</string>
+   <string name="type_movies">Ταινίες</string>
+diff --git a/app/src/main/res/values-es/strings.xml b/app/src/main/res/values-es/strings.xml
+index d3b4fbcf3..bac5954d5 100644
+--- a/app/src/main/res/values-es/strings.xml
++++ b/app/src/main/res/values-es/strings.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="app_name">Nuvio Legacy</string>
++    <string name="app_name">Nuvio Legacy Arc</string>
+     <string name="tv_channel_continue_watching">Continuar viendo</string>
+     <string name="type_movie">Película</string>
+     <string name="type_movies">Películas</string>
+diff --git a/app/src/main/res/values-fr/strings.xml b/app/src/main/res/values-fr/strings.xml
+index 555643c96..6113ee20b 100644
+--- a/app/src/main/res/values-fr/strings.xml
++++ b/app/src/main/res/values-fr/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-    <string name="app_name">Nuvio Legacy</string>
++    <string name="app_name">Nuvio Legacy Arc</string>
+     <string name="tv_channel_continue_watching">Continuer à regarder</string>
+     <string name="type_movie">Film</string>
+     <string name="type_movies">Films</string>
+diff --git a/app/src/main/res/values-hi/strings.xml b/app/src/main/res/values-hi/strings.xml
+index 3cc7d4a7d..00f23ba4c 100644
+--- a/app/src/main/res/values-hi/strings.xml
++++ b/app/src/main/res/values-hi/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-    <string name="app_name">Nuvio Legacy</string>
++    <string name="app_name">Nuvio Legacy Arc</string>
+     <string name="type_movie">फ़िल्म</string>
+     <string name="type_series">सीरीज़</string>
+     <string name="type_unknown">अज्ञात</string>
+diff --git a/app/src/main/res/values-hr/strings.xml b/app/src/main/res/values-hr/strings.xml
+index 0865e9323..bbfc195da 100644
+--- a/app/src/main/res/values-hr/strings.xml
++++ b/app/src/main/res/values-hr/strings.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="app_name">Nuvio Legacy</string>
++    <string name="app_name">Nuvio Legacy Arc</string>
+     <string name="tv_channel_continue_watching">Nastavi gledati</string>
+     <string name="type_movie">Film</string>
+     <string name="type_movies">Filmovi</string>
+diff --git a/app/src/main/res/values-hu/strings.xml b/app/src/main/res/values-hu/strings.xml
+index d3e9da037..03218a8a7 100644
+--- a/app/src/main/res/values-hu/strings.xml
++++ b/app/src/main/res/values-hu/strings.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="app_name">Nuvio Legacy</string>
++    <string name="app_name">Nuvio Legacy Arc</string>
+     <string name="tv_channel_continue_watching">Megtekintés folytatása</string>
+     <string name="type_movie">Film</string>
+     <string name="type_movies">Filmek</string>
+diff --git a/app/src/main/res/values-in/strings.xml b/app/src/main/res/values-in/strings.xml
+index 175915be2..a3193591f 100644
+--- a/app/src/main/res/values-in/strings.xml
++++ b/app/src/main/res/values-in/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-    <string name="app_name">Nuvio Legacy</string>
++    <string name="app_name">Nuvio Legacy Arc</string>
+     <string name="tv_channel_continue_watching">Lanjutkan Menonton</string>
+     <string name="type_movie">Film</string>
+     <string name="type_movies">Film</string>
+diff --git a/app/src/main/res/values-it/strings.xml b/app/src/main/res/values-it/strings.xml
+index 47239b5c2..0706cf310 100644
+--- a/app/src/main/res/values-it/strings.xml
++++ b/app/src/main/res/values-it/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-<string name="app_name">Nuvio Legacy</string>
++<string name="app_name">Nuvio Legacy Arc</string>
+ <string name="tv_channel_continue_watching">Continua a guardare</string>
+ <string name="type_movie">Film</string>
+ <string name="type_movies">Film</string>
+diff --git a/app/src/main/res/values-iw/strings.xml b/app/src/main/res/values-iw/strings.xml
+index b61146911..f6f89a243 100644
+--- a/app/src/main/res/values-iw/strings.xml
++++ b/app/src/main/res/values-iw/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-    <string name="app_name">Nuvio Legacy</string>
++    <string name="app_name">Nuvio Legacy Arc</string>
+     <string name="tv_channel_continue_watching">המשך צפייה</string>
+     <string name="type_movie">סרט</string>
+     <string name="type_movies">סרטים</string>
+diff --git a/app/src/main/res/values-ja/strings.xml b/app/src/main/res/values-ja/strings.xml
+index 3148759fb..d9a9d4be3 100644
+--- a/app/src/main/res/values-ja/strings.xml
++++ b/app/src/main/res/values-ja/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-    <string name="app_name">Nuvio Legacy</string>
++    <string name="app_name">Nuvio Legacy Arc</string>
+     <string name="tv_channel_continue_watching">視聴を続ける</string>
+     <string name="type_movie">映画</string>
+     <string name="type_movies">映画</string>
+diff --git a/app/src/main/res/values-lt/strings.xml b/app/src/main/res/values-lt/strings.xml
+index 467508030..5076b3763 100644
+--- a/app/src/main/res/values-lt/strings.xml
++++ b/app/src/main/res/values-lt/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-    <string name="app_name">Nuvio Legacy</string>
++    <string name="app_name">Nuvio Legacy Arc</string>
+     <string name="type_movie">Filmas</string>
+     <string name="type_series">Serialas</string>
+     <string name="type_unknown">Nežinoma</string>
+diff --git a/app/src/main/res/values-nl/strings.xml b/app/src/main/res/values-nl/strings.xml
+index 9046043c1..f2cd0366b 100644
+--- a/app/src/main/res/values-nl/strings.xml
++++ b/app/src/main/res/values-nl/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-    <string name="app_name">Nuvio Legacy</string>
++    <string name="app_name">Nuvio Legacy Arc</string>
+     <string name="tv_channel_continue_watching">Verder kijken</string>
+     <string name="type_movie">Film</string>
+     <string name="type_movies">Films</string>
+diff --git a/app/src/main/res/values-no/strings.xml b/app/src/main/res/values-no/strings.xml
+index 863259dd3..c76831489 100644
+--- a/app/src/main/res/values-no/strings.xml
++++ b/app/src/main/res/values-no/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-    <string name="app_name">Nuvio Legacy</string>
++    <string name="app_name">Nuvio Legacy Arc</string>
+     <string name="type_movie">Film</string>
+     <string name="type_series">Serie</string>
+     <string name="type_unknown">Ukjent</string>
+diff --git a/app/src/main/res/values-pl/strings.xml b/app/src/main/res/values-pl/strings.xml
+index f52e08abe..56e0b524c 100644
+--- a/app/src/main/res/values-pl/strings.xml
++++ b/app/src/main/res/values-pl/strings.xml
+@@ -1447,7 +1447,7 @@
+     <string name="genre_war_politics">Wojna i polityka</string>
+     <string name="genre_western">Western</string>
+ 
+-    <string name="app_name">Nuvio Legacy</string>
++    <string name="app_name">Nuvio Legacy Arc</string>
+     <string name="type_unknown">Nieznany</string>
+ 
+     <string name="cd_play">Odtwórz</string>
+diff --git a/app/src/main/res/values-pt-rBR/strings.xml b/app/src/main/res/values-pt-rBR/strings.xml
+index e49a5aa98..5c3d11cb0 100644
+--- a/app/src/main/res/values-pt-rBR/strings.xml
++++ b/app/src/main/res/values-pt-rBR/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-    <string name="app_name">Nuvio Legacy</string>
++    <string name="app_name">Nuvio Legacy Arc</string>
+     <string name="tv_channel_continue_watching">Continuar Assistindo</string>
+     <string name="type_movie">Filme</string>
+     <string name="type_movies">Filmes</string>
+diff --git a/app/src/main/res/values-pt-rPT/strings.xml b/app/src/main/res/values-pt-rPT/strings.xml
+index d45744b09..a6281e540 100644
+--- a/app/src/main/res/values-pt-rPT/strings.xml
++++ b/app/src/main/res/values-pt-rPT/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-    <string name="app_name">Nuvio Legacy</string>
++    <string name="app_name">Nuvio Legacy Arc</string>
+     <string name="tv_channel_continue_watching">Continuar a ver</string>
+     <string name="type_movie">Filme</string>
+     <string name="type_movies">Filmes</string>
+diff --git a/app/src/main/res/values-ro/strings.xml b/app/src/main/res/values-ro/strings.xml
+index 7360749eb..37247d571 100644
+--- a/app/src/main/res/values-ro/strings.xml
++++ b/app/src/main/res/values-ro/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-    <string name="app_name">Nuvio Legacy</string>
++    <string name="app_name">Nuvio Legacy Arc</string>
+     <string name="type_movie">Film</string>
+     <string name="type_series">Serial</string>
+ 
+diff --git a/app/src/main/res/values-ru/strings.xml b/app/src/main/res/values-ru/strings.xml
+index 1349cbd42..f31275698 100644
+--- a/app/src/main/res/values-ru/strings.xml
++++ b/app/src/main/res/values-ru/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-    <string name="app_name">Nuvio Legacy</string>
++    <string name="app_name">Nuvio Legacy Arc</string>
+     <string name="type_movie">Фильм</string>
+     <string name="type_series">Сериал</string>
+     <string name="type_unknown">Неизвестно</string>
+diff --git a/app/src/main/res/values-sk/strings.xml b/app/src/main/res/values-sk/strings.xml
+index d76163226..a72676cd2 100644
+--- a/app/src/main/res/values-sk/strings.xml
++++ b/app/src/main/res/values-sk/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-    <string name="app_name">Nuvio Legacy</string>
++    <string name="app_name">Nuvio Legacy Arc</string>
+     <string name="tv_channel_continue_watching">Pokračovať v sledovaní</string>
+     <string name="type_movie">Film</string>
+     <string name="type_movies">Filmy</string>
+diff --git a/app/src/main/res/values-sl/strings.xml b/app/src/main/res/values-sl/strings.xml
+index a531cbe6e..b12c4c02d 100644
+--- a/app/src/main/res/values-sl/strings.xml
++++ b/app/src/main/res/values-sl/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-    <string name="app_name">Nuvio Legacy</string>
++    <string name="app_name">Nuvio Legacy Arc</string>
+     <string name="tv_channel_continue_watching">Nadaljuj z ogledom</string>
+     <string name="type_movie">Film</string>
+     <string name="type_movies">Filmi</string>
+diff --git a/app/src/main/res/values-sq/strings.xml b/app/src/main/res/values-sq/strings.xml
+index 0b1789af7..75144312c 100644
+--- a/app/src/main/res/values-sq/strings.xml
++++ b/app/src/main/res/values-sq/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-    <string name="app_name">Nuvio Legacy</string>
++    <string name="app_name">Nuvio Legacy Arc</string>
+     <string name="tv_channel_continue_watching">Vazhdo shikimin</string>
+     <string name="type_movie">Film</string>
+     <string name="type_movies">Filma</string>
+diff --git a/app/src/main/res/values-sv/strings.xml b/app/src/main/res/values-sv/strings.xml
+index a1fdb976f..0ef6b0679 100644
+--- a/app/src/main/res/values-sv/strings.xml
++++ b/app/src/main/res/values-sv/strings.xml
+@@ -1241,7 +1241,7 @@
+     <string name="playback_player_auto_desc">ExoPlayer för filmer och serier · MPV för anime</string>
+ 
+     <!-- App name -->
+-    <string name="app_name">Nuvio Legacy</string>
++    <string name="app_name">Nuvio Legacy Arc</string>
+ 
+     <!-- WebConfigServers -->
+     <string name="web_manage_addons_title">Hantera tillägg</string>
+diff --git a/app/src/main/res/values-ta/strings.xml b/app/src/main/res/values-ta/strings.xml
+index d357052fe..2087545cf 100644
+--- a/app/src/main/res/values-ta/strings.xml
++++ b/app/src/main/res/values-ta/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-    <string name="app_name">Nuvio Legacy</string>
++    <string name="app_name">Nuvio Legacy Arc</string>
+     <string name="tv_channel_continue_watching">தொடர்ந்து பார்க்கவும்</string>
+     <string name="type_movie">திரைப்படம்</string>
+     <string name="type_movies">திரைப்படங்கள்</string>
+diff --git a/app/src/main/res/values-tr/strings.xml b/app/src/main/res/values-tr/strings.xml
+index 90a57ee5c..6e0145435 100644
+--- a/app/src/main/res/values-tr/strings.xml
++++ b/app/src/main/res/values-tr/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-    <string name="app_name">Nuvio Legacy</string>
++    <string name="app_name">Nuvio Legacy Arc</string>
+     <string name="tv_channel_continue_watching">İzlemeye Devam Et</string>
+     <string name="type_movie">Film</string>
+     <string name="type_movies">Filmler</string>
+diff --git a/app/src/main/res/values-uk/strings.xml b/app/src/main/res/values-uk/strings.xml
+index e8453a497..f0e692033 100644
+--- a/app/src/main/res/values-uk/strings.xml
++++ b/app/src/main/res/values-uk/strings.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="app_name">Nuvio Legacy</string>
++    <string name="app_name">Nuvio Legacy Arc</string>
+     <string name="tv_channel_continue_watching">Продовжити перегляд</string>
+     <string name="type_movie">Фільм</string>
+     <string name="type_movies">Фільми</string>
+diff --git a/app/src/main/res/values-vi/strings.xml b/app/src/main/res/values-vi/strings.xml
+index 519813fc6..10ee4b980 100644
+--- a/app/src/main/res/values-vi/strings.xml
++++ b/app/src/main/res/values-vi/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-    <string name="app_name">Nuvio Legacy</string>
++    <string name="app_name">Nuvio Legacy Arc</string>
+     <string name="tv_channel_continue_watching">Tiếp tục xem</string>
+     <string name="type_movie">Phim</string>
+     <string name="type_movies">Phim</string>
+diff --git a/app/src/main/res/values-zh-rCN/strings.xml b/app/src/main/res/values-zh-rCN/strings.xml
+index 8f78dadb0..b2f9046b5 100644
+--- a/app/src/main/res/values-zh-rCN/strings.xml
++++ b/app/src/main/res/values-zh-rCN/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-    <string name="app_name">Nuvio Legacy</string>
++    <string name="app_name">Nuvio Legacy Arc</string>
+     <string name="tv_channel_continue_watching">继续观看</string>
+     <string name="type_movie">电影</string>
+     <string name="type_movies">电影</string>
+diff --git a/app/src/main/res/values-zh-rTW/strings.xml b/app/src/main/res/values-zh-rTW/strings.xml
+index 82763ec45..914c29b5f 100644
+--- a/app/src/main/res/values-zh-rTW/strings.xml
++++ b/app/src/main/res/values-zh-rTW/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-    <string name="app_name">Nuvio Legacy</string>
++    <string name="app_name">Nuvio Legacy Arc</string>
+     <string name="tv_channel_continue_watching">繼續觀看</string>
+     <string name="type_movie">電影</string>
+     <string name="type_movies">電影</string>
+diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
+index 5f0e40643..ea1db4630 100644
+--- a/app/src/main/res/values/strings.xml
++++ b/app/src/main/res/values/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-    <string name="app_name">Nuvio Legacy</string>
++    <string name="app_name">Nuvio Legacy Arc</string>
+     <string name="tv_channel_continue_watching">Continue watching</string>
+     <string name="type_movie">Movie</string>
+     <string name="type_movies">Movies</string>
+-- 
+2.43.0
+
+
+From b955d48232bf91cda90269c04071a8195d66ef6f Mon Sep 17 00:00:00 2001
+From: Cursor Agent <cursoragent@cursor.com>
+Date: Mon, 7 Dec 2026 16:57:29 +0000
+Subject: [PATCH 3/5] Legacy look: Original Nuvio UI by default; Legacy detail
+ page sizing
+
+Unset installs use ORIGINAL_NUVIO so detail shows IMDb episode ratings,
+pill Play, and classic episode cards. AppTheme.LEGACY also forces Original
+chrome even if V2 was chosen. Episode cards and hero actions scale up under
+the Legacy theme.
+---
+ .../tv/data/local/DeviceUiPreferenceStore.kt  |  2 +-
+ .../com/nuvio/tv/domain/model/V2Appearance.kt |  3 ++-
+ .../tv/ui/screens/detail/EpisodesSection.kt   | 21 ++++++++++++++++---
+ .../nuvio/tv/ui/screens/detail/HeroSection.kt |  9 +++++---
+ .../main/java/com/nuvio/tv/ui/theme/Theme.kt  |  4 +++-
+ .../tv/data/local/DeviceUiMigrationTest.kt    |  4 ++--
+ 6 files changed, 32 insertions(+), 11 deletions(-)
+
+diff --git a/app/src/main/java/com/nuvio/tv/data/local/DeviceUiPreferenceStore.kt b/app/src/main/java/com/nuvio/tv/data/local/DeviceUiPreferenceStore.kt
+index f52df5ecc..7b40b4f3c 100644
+--- a/app/src/main/java/com/nuvio/tv/data/local/DeviceUiPreferenceStore.kt
++++ b/app/src/main/java/com/nuvio/tv/data/local/DeviceUiPreferenceStore.kt
+@@ -39,7 +39,7 @@ internal object DeviceUiPreferenceCodec {
+ 
+     fun decode(p: Preferences) = DeviceUiPreferences(
+         interfaceExperience = InterfaceExperience.entries.firstOrNull { it.name == p[experience] }
+-            ?: InterfaceExperience.NUVIO_V2,
++            ?: InterfaceExperience.ORIGINAL_NUVIO,
+         uiScaleMode = UiScaleMode.entries.firstOrNull { it.name == p[scaleMode] } ?: UiScaleMode.AUTOMATIC,
+         manualUiScalePercent = (p[manualScale] ?: 100).coerceIn(75, 115),
+         autoScaleFineTunePercent = (p[fineTune] ?: 0).coerceIn(-10, 10),
+diff --git a/app/src/main/java/com/nuvio/tv/domain/model/V2Appearance.kt b/app/src/main/java/com/nuvio/tv/domain/model/V2Appearance.kt
+index aa90382e6..c60a66fea 100644
+--- a/app/src/main/java/com/nuvio/tv/domain/model/V2Appearance.kt
++++ b/app/src/main/java/com/nuvio/tv/domain/model/V2Appearance.kt
+@@ -48,7 +48,8 @@ data class V2AppearancePreferences(
+ 
+ /** Device-local, excluded from profile sync. Unset installations use Nuvio v2; explicit choices are retained. */
+ data class DeviceUiPreferences(
+-    val interfaceExperience: InterfaceExperience = InterfaceExperience.NUVIO_V2,
++    // Legacy-look builds start on Original Nuvio so detail/home match the classic layout.
++    val interfaceExperience: InterfaceExperience = InterfaceExperience.ORIGINAL_NUVIO,
+     val uiScaleMode: UiScaleMode = UiScaleMode.AUTOMATIC,
+     val manualUiScalePercent: Int = 100,
+     val autoScaleFineTunePercent: Int = 0,
+diff --git a/app/src/main/java/com/nuvio/tv/ui/screens/detail/EpisodesSection.kt b/app/src/main/java/com/nuvio/tv/ui/screens/detail/EpisodesSection.kt
+index d0c8b41ff..fe89b8947 100644
+--- a/app/src/main/java/com/nuvio/tv/ui/screens/detail/EpisodesSection.kt
++++ b/app/src/main/java/com/nuvio/tv/ui/screens/detail/EpisodesSection.kt
+@@ -593,9 +593,24 @@ fun EpisodesRow(
+     val isOverlayOpen = optionsEpisode != null
+     val originalMetrics = rememberEpisodeCardMetrics(posterCardCornerRadiusDp)
+     val compactEpisodes = com.nuvio.tv.ui.v2.appearance.LocalV2Appearance.current != null
+-    val cardMetrics = remember(originalMetrics, compactEpisodes) {
+-        if (compactEpisodes) originalMetrics.copy(cardHeight = v2EpisodeCardHeight(originalMetrics.cardWidth),
+-            cornerRadius = 8.dp, itemSpacing = 16.dp, rowVerticalPadding = 12.dp) else originalMetrics
++    // Nuvio Legacy Moderna episode cards are ~640×360 at 1080p; scale Original metrics toward that.
++    val legacyLook = NuvioTheme.currentTheme == com.nuvio.tv.domain.model.AppTheme.LEGACY
++    val cardMetrics = remember(originalMetrics, compactEpisodes, legacyLook) {
++        when {
++            compactEpisodes -> originalMetrics.copy(
++                cardHeight = v2EpisodeCardHeight(originalMetrics.cardWidth),
++                cornerRadius = 8.dp, itemSpacing = 16.dp, rowVerticalPadding = 12.dp
++            )
++            legacyLook -> originalMetrics.copy(
++                cardWidth = originalMetrics.cardWidth * 1.25f,
++                cardHeight = originalMetrics.cardHeight * 1.25f,
++                cornerRadius = 16.dp,
++                itemSpacing = 24.dp,
++                imdbLogoWidth = 30.dp,
++                imdbLogoHeight = 15.dp
++            )
++            else -> originalMetrics
++        }
+     }
+     val synopsisUnderRow = showEpisodeSynopsisUnderRow(
+         settingOn = showFocusedSynopsis,
+diff --git a/app/src/main/java/com/nuvio/tv/ui/screens/detail/HeroSection.kt b/app/src/main/java/com/nuvio/tv/ui/screens/detail/HeroSection.kt
+index 6a12dbd69..d0e81b03a 100644
+--- a/app/src/main/java/com/nuvio/tv/ui/screens/detail/HeroSection.kt
++++ b/app/src/main/java/com/nuvio/tv/ui/screens/detail/HeroSection.kt
+@@ -627,6 +627,7 @@ internal fun PlayButton(
+     onFocusRestored: () -> Unit = {}
+ ) {
+     val isV2 = com.nuvio.tv.ui.v2.appearance.LocalV2Appearance.current != null
++    val legacyLook = NuvioTheme.currentTheme == com.nuvio.tv.domain.model.AppTheme.LEGACY
+     val v2Cinematic = com.nuvio.tv.ui.v2.appearance.LocalV2Appearance.current?.visualStyle ==
+         com.nuvio.tv.domain.model.VisualStyle.CINEMATIC_GLASS
+     var longPressTriggered by remember { mutableStateOf(false) }
+@@ -650,6 +651,7 @@ internal fun PlayButton(
+             }
+         },
+         modifier = modifier
++            .then(if (legacyLook && !isV2) Modifier.height(56.dp) else Modifier)
+             .nuvioControlSurface(RoundedCornerShape(if (isV2) 8.dp else NuvioTheme.spacing.xxl))
+             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
+             .onFocusChanged {
+@@ -779,7 +781,7 @@ private fun ScoutRateButton(
+         onClick = onClick,
+         modifier = Modifier
+             .focusRequester(focusRequester)
+-            .size(NuvioTheme.spacing.xxxl)
++            .size(if (NuvioTheme.currentTheme == com.nuvio.tv.domain.model.AppTheme.LEGACY) 56.dp else NuvioTheme.spacing.xxxl)
+             .nuvioControlSurface(CircleShape)
+             .onFocusChanged { if (it.isFocused) onFocused() }
+             .focusProperties { up = FocusRequester.Cancel }
+@@ -817,11 +819,12 @@ private fun ActionIconButtonPainter(
+         }
+         return
+     }
++    val legacyAction = NuvioTheme.currentTheme == com.nuvio.tv.domain.model.AppTheme.LEGACY
+     IconButton(
+         onClick = onClick,
+         enabled = enabled,
+         modifier = Modifier
+-            .size(NuvioTheme.spacing.xxxl)
++            .size(if (legacyAction) 56.dp else NuvioTheme.spacing.xxxl)
+             .nuvioControlSurface(CircleShape)
+             .onFocusChanged { state ->
+                 if (state.isFocused) onFocused()
+@@ -896,7 +899,7 @@ private fun ActionIconButton(
+         enabled = enabled,
+         modifier = Modifier
+             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
+-            .size(NuvioTheme.spacing.xxxl)
++            .size(if (NuvioTheme.currentTheme == com.nuvio.tv.domain.model.AppTheme.LEGACY) 56.dp else NuvioTheme.spacing.xxxl)
+             .nuvioControlSurface(CircleShape)
+             .onFocusChanged { state ->
+                 if (state.isFocused) onFocused()
+diff --git a/app/src/main/java/com/nuvio/tv/ui/theme/Theme.kt b/app/src/main/java/com/nuvio/tv/ui/theme/Theme.kt
+index 406d6d70d..b1231186e 100644
+--- a/app/src/main/java/com/nuvio/tv/ui/theme/Theme.kt
++++ b/app/src/main/java/com/nuvio/tv/ui/theme/Theme.kt
+@@ -85,8 +85,10 @@ fun NuvioTheme(
+     presentation: ResolvedAppearance? = null,
+     content: @Composable () -> Unit
+ ) {
++    // Legacy theme always uses Original Nuvio chrome (pill Play, IMDb on episode cards, etc.).
+     val appearance = presentation?.appearance?.takeIf {
+-        presentation.device.interfaceExperience == InterfaceExperience.NUVIO_V2
++        appTheme != AppTheme.LEGACY &&
++            presentation.device.interfaceExperience == InterfaceExperience.NUVIO_V2
+     }
+     val originalPalette = remember(appTheme, customThemeColors) {
+         ThemeColors.getColorPalette(appTheme, customThemeColors)
+diff --git a/app/src/test/java/com/nuvio/tv/data/local/DeviceUiMigrationTest.kt b/app/src/test/java/com/nuvio/tv/data/local/DeviceUiMigrationTest.kt
+index 41ca714ab..4cef03337 100644
+--- a/app/src/test/java/com/nuvio/tv/data/local/DeviceUiMigrationTest.kt
++++ b/app/src/test/java/com/nuvio/tv/data/local/DeviceUiMigrationTest.kt
+@@ -19,7 +19,7 @@ class DeviceUiMigrationTest {
+             val value = DeviceUiPreferenceCodec.decode(migrated)
+             assertEquals(saved, value.manualUiScalePercent)
+             assertEquals(UiScaleMode.MANUAL, value.uiScaleMode)
+-            assertEquals(InterfaceExperience.NUVIO_V2, value.interfaceExperience)
++            assertEquals(InterfaceExperience.ORIGINAL_NUVIO, value.interfaceExperience)
+             assertFalse(migration.shouldMigrate(migrated))
+         }
+     }
+@@ -43,7 +43,7 @@ class DeviceUiMigrationTest {
+             DeviceUiPreferenceCodec.fineTune to 999
+         )
+         val decoded = DeviceUiPreferenceCodec.decode(p)
+-        assertEquals(InterfaceExperience.NUVIO_V2, decoded.interfaceExperience)
++        assertEquals(InterfaceExperience.ORIGINAL_NUVIO, decoded.interfaceExperience)
+         assertEquals(UiScaleMode.AUTOMATIC, decoded.uiScaleMode)
+         assertEquals(75, decoded.manualUiScalePercent)
+         assertEquals(10, decoded.autoScaleFineTunePercent)
+-- 
+2.43.0
+
+
+From 0ca1b2508e087cb0d4b217d6b4049aa667e588ed Mon Sep 17 00:00:00 2001
+From: Cursor Agent <cursoragent@cursor.com>
+Date: Mon, 7 Dec 2026 17:14:37 +0000
+Subject: [PATCH 4/5] Legacy look: context menus as floating glass islands
+
+NuvioDialog uses Legacy #121316 island + 16dp radius; PanelActionRow uses
+tall wash-focus rows; episode options wrap actions in the same island.
+---
+ .../com/nuvio/tv/ui/components/NuvioDialog.kt | 26 ++++++----
+ .../nuvio/tv/ui/components/PanelComponents.kt | 47 +++++++++++++++----
+ .../screens/detail/EpisodeOptionsOverlay.kt   | 30 +++++++++++-
+ 3 files changed, 84 insertions(+), 19 deletions(-)
+
+diff --git a/app/src/main/java/com/nuvio/tv/ui/components/NuvioDialog.kt b/app/src/main/java/com/nuvio/tv/ui/components/NuvioDialog.kt
+index ca291c128..c414dd7c1 100644
+--- a/app/src/main/java/com/nuvio/tv/ui/components/NuvioDialog.kt
++++ b/app/src/main/java/com/nuvio/tv/ui/components/NuvioDialog.kt
+@@ -69,19 +69,23 @@ fun NuvioDialog(
+     var isReady by remember { mutableStateOf(!suppressFirstKeyUp) }
+     val dialogDensity = LocalDensity.current
+     val v2 = LocalV2Appearance.current != null
++    // Nuvio Legacy ctxmenu / detmais: floating glass island (#121316 @ ~98%), radius ~32px.
++    val legacyIsland = NuvioTheme.currentTheme == com.nuvio.tv.domain.model.AppTheme.LEGACY
+     val resources = LocalResources.current
+     val dialogWindowHeightPx = if (v2) {
+         LocalWindowInfo.current.containerSize.height.takeIf { it > 0 } ?: resources.displayMetrics.heightPixels
+     } else resources.displayMetrics.heightPixels
+     val maxDialogHeight = (with(dialogDensity) { dialogWindowHeightPx.toDp() } - NuvioTheme.spacing.xxxl).coerceAtLeast(320.dp)
+-    val containerShape = RoundedCornerShape(containerCornerRadius)
++    val resolvedCorner = if (legacyIsland) 16.dp else containerCornerRadius
++    val resolvedWidth = if (legacyIsland && width == 520.dp) 420.dp else width
++    val containerShape = RoundedCornerShape(resolvedCorner)
+     val solid = solidWithoutBlur && !com.nuvio.tv.ui.v2.quality.LocalGlassTokens.current.liveBlur
+-    val backgroundModifier = if (v2) {
+-        Modifier.nuvioGlass(GlassRole.MODAL, shape = containerShape, neutralBackdrop = solid)
+-    } else if (containerBrush == null) {
+-        Modifier.background(Color.Black.copy(alpha = 0.85f), containerShape)
+-    } else {
+-        Modifier.background(containerBrush, containerShape)
++    val backgroundModifier = when {
++        v2 -> Modifier.nuvioGlass(GlassRole.MODAL, shape = containerShape, neutralBackdrop = solid)
++        legacyIsland && containerBrush == null ->
++            Modifier.background(Color(0xFA121316), containerShape)
++        containerBrush == null -> Modifier.background(Color.Black.copy(alpha = 0.85f), containerShape)
++        else -> Modifier.background(containerBrush, containerShape)
+     }
+ 
+     Dialog(
+@@ -99,13 +103,15 @@ fun NuvioDialog(
+         ) {
+             Box(
+                 modifier = Modifier
+-                    .width(width)
++                    .width(resolvedWidth)
+                     .heightIn(max = maxDialogHeight)
+                     .clip(containerShape)
+                     .then(backgroundModifier)
+                     .then(
+                         if (containerBorderColor != null) {
+                             Modifier.border(containerBorderWidth, containerBorderColor, containerShape)
++                        } else if (legacyIsland) {
++                            Modifier.border(1.dp, Color.White.copy(alpha = 0.06f), containerShape)
+                         } else {
+                             Modifier
+                         }
+@@ -127,8 +133,8 @@ fun NuvioDialog(
+                 Column(
+                     modifier = Modifier
+                         .fillMaxWidth()
+-                        .padding(contentPadding),
+-                    verticalArrangement = Arrangement.spacedBy(contentSpacing)
++                        .padding(if (legacyIsland) 14.dp else contentPadding),
++                    verticalArrangement = Arrangement.spacedBy(if (legacyIsland) 4.dp else contentSpacing)
+                 ) {
+                     if (title.isNotBlank()) {
+                         Text(
+diff --git a/app/src/main/java/com/nuvio/tv/ui/components/PanelComponents.kt b/app/src/main/java/com/nuvio/tv/ui/components/PanelComponents.kt
+index cf5e3b58d..54dc61d4f 100644
+--- a/app/src/main/java/com/nuvio/tv/ui/components/PanelComponents.kt
++++ b/app/src/main/java/com/nuvio/tv/ui/components/PanelComponents.kt
+@@ -33,6 +33,7 @@ import androidx.compose.ui.focus.onFocusChanged
+ import androidx.compose.ui.graphics.Color
+ import androidx.compose.ui.graphics.vector.ImageVector
+ import androidx.compose.ui.text.style.TextOverflow
++import androidx.compose.ui.unit.Dp
+ import androidx.compose.ui.unit.dp
+ import androidx.compose.ui.unit.sp
+ import com.nuvio.tv.ui.v2.components.nuvioGlass
+@@ -102,8 +103,16 @@ internal fun PanelActionRow(
+ ) {
+     val contentAlpha = if (enabled) 1f else 0.45f
+     val v2 = LocalV2Appearance.current != null
++    // Legacy ctx rows: ~60px tall, ~22–32px radius, focused white wash ~14% (not a fat white ring).
++    val legacyIsland = com.nuvio.tv.ui.theme.NuvioTheme.currentTheme == com.nuvio.tv.domain.model.AppTheme.LEGACY
+     var focused by remember { mutableStateOf(false) }
+-    val actionShape = RoundedCornerShape(if (v2) 10.dp else 999.dp)
++    val actionShape = RoundedCornerShape(
++        when {
++            v2 -> 10.dp
++            legacyIsland -> 12.dp
++            else -> 999.dp
++        }
++    )
+     Card(
+         onClick = { if (enabled) onClick() },
+         modifier = modifier
+@@ -113,29 +122,51 @@ internal fun PanelActionRow(
+             .then(if (v2) Modifier.nuvioV2Focus(focused, actionShape)
+                 .nuvioGlass(GlassRole.CONTROL, focused, actionShape) else Modifier),
+         colors = CardDefaults.colors(
+-            containerColor = if (v2) Color.Transparent else Color.White.copy(alpha = 0.08f),
+-            focusedContainerColor = if (v2) Color.Transparent else Color.White.copy(alpha = 0.08f)
++            containerColor = when {
++                v2 -> Color.Transparent
++                legacyIsland -> Color.White.copy(alpha = if (focused) 0.14f else 0.04f)
++                else -> Color.White.copy(alpha = 0.08f)
++            },
++            focusedContainerColor = when {
++                v2 -> Color.Transparent
++                legacyIsland -> Color.White.copy(alpha = 0.14f)
++                else -> Color.White.copy(alpha = 0.08f)
++            }
+         ),
+         shape = CardDefaults.shape(actionShape),
+         border = CardDefaults.border(
+-            border = Border(BorderStroke(1.dp, Color.Transparent), shape = RoundedCornerShape(999.dp)),
+-            focusedBorder = if (v2) Border.None else Border(BorderStroke(2.dp, Color.White), shape = actionShape)
++            border = Border(BorderStroke(1.dp, Color.Transparent), shape = actionShape),
++            focusedBorder = when {
++                v2 -> Border.None
++                legacyIsland -> Border.None
++                else -> Border(BorderStroke(2.dp, Color.White), shape = actionShape)
++            }
+         ),
+         scale = CardDefaults.scale(focusedScale = 1f, pressedScale = 1f)
+     ) {
+         Row(
+             modifier = Modifier
+                 .fillMaxWidth()
+-                .padding(horizontal = 14.dp, vertical = if (v2) 12.dp else 8.dp),
++                .height(if (legacyIsland) 48.dp else Dp.Unspecified)
++                .padding(
++                    horizontal = if (legacyIsland) 16.dp else 14.dp,
++                    vertical = when {
++                        legacyIsland -> 0.dp
++                        v2 -> 12.dp
++                        else -> 8.dp
++                    }
++                ),
+             verticalAlignment = Alignment.CenterVertically,
+-            horizontalArrangement = Arrangement.spacedBy(9.dp)
++            horizontalArrangement = Arrangement.spacedBy(if (legacyIsland) 12.dp else 9.dp)
+         ) {
+             if (icon != null) {
+                 Icon(
+                     imageVector = icon,
+                     contentDescription = null,
+                     tint = Color.White.copy(alpha = contentAlpha),
+-                    modifier = Modifier.width(16.dp).height(16.dp)
++                    modifier = Modifier
++                        .width(if (legacyIsland) 20.dp else 16.dp)
++                        .height(if (legacyIsland) 20.dp else 16.dp)
+                 )
+             }
+             Text(
+diff --git a/app/src/main/java/com/nuvio/tv/ui/screens/detail/EpisodeOptionsOverlay.kt b/app/src/main/java/com/nuvio/tv/ui/screens/detail/EpisodeOptionsOverlay.kt
+index 8b98dc26b..ceeb1e268 100644
+--- a/app/src/main/java/com/nuvio/tv/ui/screens/detail/EpisodeOptionsOverlay.kt
++++ b/app/src/main/java/com/nuvio/tv/ui/screens/detail/EpisodeOptionsOverlay.kt
+@@ -13,6 +13,7 @@ import androidx.compose.animation.slideInHorizontally
+ import androidx.compose.animation.slideOutHorizontally
+ import androidx.compose.animation.togetherWith
+ import androidx.compose.foundation.background
++import androidx.compose.foundation.border
+ import androidx.compose.foundation.focusable
+ import androidx.compose.foundation.focusGroup
+ import androidx.compose.foundation.layout.Arrangement
+@@ -27,6 +28,7 @@ import androidx.compose.foundation.layout.size
+ import androidx.compose.foundation.layout.width
+ import androidx.compose.foundation.rememberScrollState
+ import androidx.compose.foundation.shape.CircleShape
++import androidx.compose.foundation.shape.RoundedCornerShape
+ import androidx.compose.foundation.verticalScroll
+ import androidx.compose.runtime.Composable
+ import androidx.compose.runtime.CompositionLocalProvider
+@@ -38,12 +40,14 @@ import androidx.compose.runtime.rememberCoroutineScope
+ import androidx.compose.runtime.setValue
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
++import androidx.compose.ui.draw.clip
+ import androidx.compose.ui.draw.drawWithCache
+ import androidx.compose.ui.focus.FocusRequester
+ import androidx.compose.ui.focus.focusProperties
+ import androidx.compose.ui.focus.focusRequester
+ import androidx.compose.ui.focus.onFocusChanged
+ import androidx.compose.ui.graphics.Brush
++import androidx.compose.ui.graphics.Color
+ import androidx.compose.ui.graphics.CompositingStrategy
+ import androidx.compose.ui.graphics.FilterQuality
+ import androidx.compose.ui.graphics.graphicsLayer
+@@ -550,9 +554,21 @@ internal fun EpisodeOptionsOverlay(
+                                 onFinished = onDismiss
+                             )
+                         } else {
++                            val legacyIsland = NuvioTheme.currentTheme == com.nuvio.tv.domain.model.AppTheme.LEGACY
+                             Column(
+                                 modifier = Modifier
+                                     .fillMaxWidth()
++                                    .then(
++                                        if (legacyIsland) {
++                                            Modifier
++                                                .clip(RoundedCornerShape(16.dp))
++                                                .background(Color(0xFA121316))
++                                                .border(1.dp, Color.White.copy(alpha = 0.06f), RoundedCornerShape(16.dp))
++                                                .padding(14.dp)
++                                        } else {
++                                            Modifier
++                                        }
++                                    )
+                                     .onPreviewKeyEvent { event ->
+                                         if (event.type != KeyEventType.KeyDown || onNavigateEpisode == null) {
+                                             return@onPreviewKeyEvent false
+@@ -566,7 +582,9 @@ internal fun EpisodeOptionsOverlay(
+                                         }
+                                     }
+                                     .focusGroup(),
+-                                verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
++                                verticalArrangement = Arrangement.spacedBy(
++                                    if (legacyIsland) 4.dp else NuvioTheme.spacing.md
++                                )
+                             ) {
+                                 actions.forEachIndexed { index, action ->
+                                     EpisodeOverlayActionButton(
+@@ -628,6 +646,16 @@ private fun EpisodeOverlayActionButton(
+         }
+         return
+     }
++    // Legacy ctx rows: full-width island actions with a light focus wash.
++    if (NuvioTheme.currentTheme == com.nuvio.tv.domain.model.AppTheme.LEGACY) {
++        com.nuvio.tv.ui.components.PanelActionRow(
++            label = action.label,
++            onClick = action.onClick,
++            enabled = action.enabled,
++            modifier = modifier
++        )
++        return
++    }
+     Button(
+         onClick = action.onClick,
+         enabled = action.enabled,
+-- 
+2.43.0
+
+
+From a28c84b7d875a7685922ac85fcafdab37282b0fc Mon Sep 17 00:00:00 2001
+From: Cursor Agent <cursoragent@cursor.com>
+Date: Mon, 7 Dec 2026 18:20:37 +0000
+Subject: [PATCH 5/5] Add Legacy as a third Interface Experience option.
+
+Wire InterfaceExperience.LEGACY through the same Appearance picker as
+Nuvio V2 / Original, drive LocalLegacyLook for classic chrome, and sync
+Legacy theme + Inter Display when Legacy is selected.
+---
+ .../tv/data/local/DeviceUiPreferenceStore.kt   |  2 +-
+ .../com/nuvio/tv/domain/model/V2Appearance.kt  |  8 ++++----
+ .../com/nuvio/tv/ui/components/ContentCard.kt  |  2 +-
+ .../com/nuvio/tv/ui/components/NuvioDialog.kt  |  2 +-
+ .../nuvio/tv/ui/components/PanelComponents.kt  |  2 +-
+ .../ui/screens/detail/EpisodeOptionsOverlay.kt |  4 ++--
+ .../tv/ui/screens/detail/EpisodesSection.kt    |  2 +-
+ .../nuvio/tv/ui/screens/detail/HeroSection.kt  |  8 ++++----
+ .../screens/settings/V2PreferenceControls.kt   | 11 ++++++++++-
+ .../main/java/com/nuvio/tv/ui/theme/Theme.kt   | 18 ++++++++++++++----
+ .../v2/appearance/UiPresentationEnvironment.kt |  2 +-
+ .../tv/ui/v2/components/NuvioFocusSurface.kt   |  2 +-
+ app/src/main/res/values/v2_appearance.xml      |  1 +
+ .../tv/data/local/DeviceUiMigrationTest.kt     |  4 ++--
+ 14 files changed, 44 insertions(+), 24 deletions(-)
+
+diff --git a/app/src/main/java/com/nuvio/tv/data/local/DeviceUiPreferenceStore.kt b/app/src/main/java/com/nuvio/tv/data/local/DeviceUiPreferenceStore.kt
+index 7b40b4f3c..a6e91e77e 100644
+--- a/app/src/main/java/com/nuvio/tv/data/local/DeviceUiPreferenceStore.kt
++++ b/app/src/main/java/com/nuvio/tv/data/local/DeviceUiPreferenceStore.kt
+@@ -39,7 +39,7 @@ internal object DeviceUiPreferenceCodec {
+ 
+     fun decode(p: Preferences) = DeviceUiPreferences(
+         interfaceExperience = InterfaceExperience.entries.firstOrNull { it.name == p[experience] }
+-            ?: InterfaceExperience.ORIGINAL_NUVIO,
++            ?: InterfaceExperience.LEGACY,
+         uiScaleMode = UiScaleMode.entries.firstOrNull { it.name == p[scaleMode] } ?: UiScaleMode.AUTOMATIC,
+         manualUiScalePercent = (p[manualScale] ?: 100).coerceIn(75, 115),
+         autoScaleFineTunePercent = (p[fineTune] ?: 0).coerceIn(-10, 10),
+diff --git a/app/src/main/java/com/nuvio/tv/domain/model/V2Appearance.kt b/app/src/main/java/com/nuvio/tv/domain/model/V2Appearance.kt
+index c60a66fea..86337f4b8 100644
+--- a/app/src/main/java/com/nuvio/tv/domain/model/V2Appearance.kt
++++ b/app/src/main/java/com/nuvio/tv/domain/model/V2Appearance.kt
+@@ -1,6 +1,6 @@
+ package com.nuvio.tv.domain.model
+ 
+-enum class InterfaceExperience { ORIGINAL_NUVIO, NUVIO_V2 }
++enum class InterfaceExperience { ORIGINAL_NUVIO, NUVIO_V2, LEGACY }
+ enum class VisualStyle { CINEMATIC_GLASS, PURE_LIQUID_DARK }
+ enum class NavigationStyle { FLOATING_SIDEBAR, TOP_NAVIGATION, MINIMAL }
+ enum class FocusStyle { GLASS_LIFT, CINEMATIC_FOCUS }
+@@ -46,10 +46,10 @@ data class V2AppearancePreferences(
+             glassBlurStrengthPercent != glassPreset.blurStrengthPercent
+ }
+ 
+-/** Device-local, excluded from profile sync. Unset installations use Nuvio v2; explicit choices are retained. */
++/** Device-local, excluded from profile sync. Unset installations use Legacy; explicit choices are retained. */
+ data class DeviceUiPreferences(
+-    // Legacy-look builds start on Original Nuvio so detail/home match the classic layout.
+-    val interfaceExperience: InterfaceExperience = InterfaceExperience.ORIGINAL_NUVIO,
++    // Legacy-look builds start on Legacy experience (classic detail/home chrome).
++    val interfaceExperience: InterfaceExperience = InterfaceExperience.LEGACY,
+     val uiScaleMode: UiScaleMode = UiScaleMode.AUTOMATIC,
+     val manualUiScalePercent: Int = 100,
+     val autoScaleFineTunePercent: Int = 0,
+diff --git a/app/src/main/java/com/nuvio/tv/ui/components/ContentCard.kt b/app/src/main/java/com/nuvio/tv/ui/components/ContentCard.kt
+index 2a8f0569a..8f6064f02 100644
+--- a/app/src/main/java/com/nuvio/tv/ui/components/ContentCard.kt
++++ b/app/src/main/java/com/nuvio/tv/ui/components/ContentCard.kt
+@@ -120,7 +120,7 @@ fun ContentCard(
+ ) {
+     val isV2 = LocalV2Appearance.current != null
+     // Legacy posters keep Nuvio Legacy's solid white ring and scale-up instead of the V2 glow.
+-    val legacyFocus = NuvioTheme.currentTheme == com.nuvio.tv.domain.model.AppTheme.LEGACY
++    val legacyFocus = NuvioTheme.isLegacyLook
+     val artworkAccent = if (isV2) com.nuvio.tv.ui.v2.appearance.LocalArtworkAccent.current else null
+     // V2 focus is a layer transform. Expanded artwork belongs to the Home hero,
+     // never a changing LazyRow item width.
+diff --git a/app/src/main/java/com/nuvio/tv/ui/components/NuvioDialog.kt b/app/src/main/java/com/nuvio/tv/ui/components/NuvioDialog.kt
+index c414dd7c1..9096f9c69 100644
+--- a/app/src/main/java/com/nuvio/tv/ui/components/NuvioDialog.kt
++++ b/app/src/main/java/com/nuvio/tv/ui/components/NuvioDialog.kt
+@@ -70,7 +70,7 @@ fun NuvioDialog(
+     val dialogDensity = LocalDensity.current
+     val v2 = LocalV2Appearance.current != null
+     // Nuvio Legacy ctxmenu / detmais: floating glass island (#121316 @ ~98%), radius ~32px.
+-    val legacyIsland = NuvioTheme.currentTheme == com.nuvio.tv.domain.model.AppTheme.LEGACY
++    val legacyIsland = NuvioTheme.isLegacyLook
+     val resources = LocalResources.current
+     val dialogWindowHeightPx = if (v2) {
+         LocalWindowInfo.current.containerSize.height.takeIf { it > 0 } ?: resources.displayMetrics.heightPixels
+diff --git a/app/src/main/java/com/nuvio/tv/ui/components/PanelComponents.kt b/app/src/main/java/com/nuvio/tv/ui/components/PanelComponents.kt
+index 54dc61d4f..843f2befb 100644
+--- a/app/src/main/java/com/nuvio/tv/ui/components/PanelComponents.kt
++++ b/app/src/main/java/com/nuvio/tv/ui/components/PanelComponents.kt
+@@ -104,7 +104,7 @@ internal fun PanelActionRow(
+     val contentAlpha = if (enabled) 1f else 0.45f
+     val v2 = LocalV2Appearance.current != null
+     // Legacy ctx rows: ~60px tall, ~22–32px radius, focused white wash ~14% (not a fat white ring).
+-    val legacyIsland = com.nuvio.tv.ui.theme.NuvioTheme.currentTheme == com.nuvio.tv.domain.model.AppTheme.LEGACY
++    val legacyIsland = com.nuvio.tv.ui.theme.NuvioTheme.isLegacyLook
+     var focused by remember { mutableStateOf(false) }
+     val actionShape = RoundedCornerShape(
+         when {
+diff --git a/app/src/main/java/com/nuvio/tv/ui/screens/detail/EpisodeOptionsOverlay.kt b/app/src/main/java/com/nuvio/tv/ui/screens/detail/EpisodeOptionsOverlay.kt
+index ceeb1e268..7029618ce 100644
+--- a/app/src/main/java/com/nuvio/tv/ui/screens/detail/EpisodeOptionsOverlay.kt
++++ b/app/src/main/java/com/nuvio/tv/ui/screens/detail/EpisodeOptionsOverlay.kt
+@@ -554,7 +554,7 @@ internal fun EpisodeOptionsOverlay(
+                                 onFinished = onDismiss
+                             )
+                         } else {
+-                            val legacyIsland = NuvioTheme.currentTheme == com.nuvio.tv.domain.model.AppTheme.LEGACY
++                            val legacyIsland = NuvioTheme.isLegacyLook
+                             Column(
+                                 modifier = Modifier
+                                     .fillMaxWidth()
+@@ -647,7 +647,7 @@ private fun EpisodeOverlayActionButton(
+         return
+     }
+     // Legacy ctx rows: full-width island actions with a light focus wash.
+-    if (NuvioTheme.currentTheme == com.nuvio.tv.domain.model.AppTheme.LEGACY) {
++    if (NuvioTheme.isLegacyLook) {
+         com.nuvio.tv.ui.components.PanelActionRow(
+             label = action.label,
+             onClick = action.onClick,
+diff --git a/app/src/main/java/com/nuvio/tv/ui/screens/detail/EpisodesSection.kt b/app/src/main/java/com/nuvio/tv/ui/screens/detail/EpisodesSection.kt
+index fe89b8947..0fa764973 100644
+--- a/app/src/main/java/com/nuvio/tv/ui/screens/detail/EpisodesSection.kt
++++ b/app/src/main/java/com/nuvio/tv/ui/screens/detail/EpisodesSection.kt
+@@ -594,7 +594,7 @@ fun EpisodesRow(
+     val originalMetrics = rememberEpisodeCardMetrics(posterCardCornerRadiusDp)
+     val compactEpisodes = com.nuvio.tv.ui.v2.appearance.LocalV2Appearance.current != null
+     // Nuvio Legacy Moderna episode cards are ~640×360 at 1080p; scale Original metrics toward that.
+-    val legacyLook = NuvioTheme.currentTheme == com.nuvio.tv.domain.model.AppTheme.LEGACY
++    val legacyLook = NuvioTheme.isLegacyLook
+     val cardMetrics = remember(originalMetrics, compactEpisodes, legacyLook) {
+         when {
+             compactEpisodes -> originalMetrics.copy(
+diff --git a/app/src/main/java/com/nuvio/tv/ui/screens/detail/HeroSection.kt b/app/src/main/java/com/nuvio/tv/ui/screens/detail/HeroSection.kt
+index d0e81b03a..cd623b810 100644
+--- a/app/src/main/java/com/nuvio/tv/ui/screens/detail/HeroSection.kt
++++ b/app/src/main/java/com/nuvio/tv/ui/screens/detail/HeroSection.kt
+@@ -627,7 +627,7 @@ internal fun PlayButton(
+     onFocusRestored: () -> Unit = {}
+ ) {
+     val isV2 = com.nuvio.tv.ui.v2.appearance.LocalV2Appearance.current != null
+-    val legacyLook = NuvioTheme.currentTheme == com.nuvio.tv.domain.model.AppTheme.LEGACY
++    val legacyLook = NuvioTheme.isLegacyLook
+     val v2Cinematic = com.nuvio.tv.ui.v2.appearance.LocalV2Appearance.current?.visualStyle ==
+         com.nuvio.tv.domain.model.VisualStyle.CINEMATIC_GLASS
+     var longPressTriggered by remember { mutableStateOf(false) }
+@@ -781,7 +781,7 @@ private fun ScoutRateButton(
+         onClick = onClick,
+         modifier = Modifier
+             .focusRequester(focusRequester)
+-            .size(if (NuvioTheme.currentTheme == com.nuvio.tv.domain.model.AppTheme.LEGACY) 56.dp else NuvioTheme.spacing.xxxl)
++            .size(if (NuvioTheme.isLegacyLook) 56.dp else NuvioTheme.spacing.xxxl)
+             .nuvioControlSurface(CircleShape)
+             .onFocusChanged { if (it.isFocused) onFocused() }
+             .focusProperties { up = FocusRequester.Cancel }
+@@ -819,7 +819,7 @@ private fun ActionIconButtonPainter(
+         }
+         return
+     }
+-    val legacyAction = NuvioTheme.currentTheme == com.nuvio.tv.domain.model.AppTheme.LEGACY
++    val legacyAction = NuvioTheme.isLegacyLook
+     IconButton(
+         onClick = onClick,
+         enabled = enabled,
+@@ -899,7 +899,7 @@ private fun ActionIconButton(
+         enabled = enabled,
+         modifier = Modifier
+             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
+-            .size(if (NuvioTheme.currentTheme == com.nuvio.tv.domain.model.AppTheme.LEGACY) 56.dp else NuvioTheme.spacing.xxxl)
++            .size(if (NuvioTheme.isLegacyLook) 56.dp else NuvioTheme.spacing.xxxl)
+             .nuvioControlSurface(CircleShape)
+             .onFocusChanged { state ->
+                 if (state.isFocused) onFocused()
+diff --git a/app/src/main/java/com/nuvio/tv/ui/screens/settings/V2PreferenceControls.kt b/app/src/main/java/com/nuvio/tv/ui/screens/settings/V2PreferenceControls.kt
+index 995a6b2ef..16301e5a4 100644
+--- a/app/src/main/java/com/nuvio/tv/ui/screens/settings/V2PreferenceControls.kt
++++ b/app/src/main/java/com/nuvio/tv/ui/screens/settings/V2PreferenceControls.kt
+@@ -18,9 +18,12 @@ import androidx.compose.runtime.rememberCoroutineScope
+ import androidx.compose.runtime.setValue
+ import androidx.compose.ui.platform.LocalContext
+ import androidx.compose.ui.res.stringResource
++import androidx.hilt.navigation.compose.hiltViewModel
+ import com.nuvio.tv.R
+ import com.nuvio.tv.data.local.DeviceUiPreferenceStore
+ import com.nuvio.tv.data.local.V2AppearancePreferenceStore
++import com.nuvio.tv.domain.model.AppFont
++import com.nuvio.tv.domain.model.AppTheme
+ import com.nuvio.tv.domain.model.InterfaceExperience
+ import com.nuvio.tv.domain.model.AccentMode
+ import com.nuvio.tv.domain.model.GlassPreset
+@@ -48,6 +51,7 @@ internal fun V2PreferenceControls(part: V2PreferencePart, initialFocusRequester:
+     val scope = rememberCoroutineScope()
+     val device = LocalDeviceUiPreferences.current
+     val appearance = LocalV2Appearance.current
++    val themeViewModel: ThemeSettingsViewModel = hiltViewModel()
+     if (part == V2PreferencePart.EXPERIENCE) SettingsGroupCard(title = stringResource(R.string.v2_experience_title)) {
+         V2ChoiceRow(
+             title = stringResource(R.string.v2_experience_title),
+@@ -56,10 +60,15 @@ internal fun V2PreferenceControls(part: V2PreferencePart, initialFocusRequester:
+             selected = device.interfaceExperience,
+             options = listOf(
+                 InterfaceExperience.NUVIO_V2 to stringResource(R.string.v2_experience_v2),
+-                InterfaceExperience.ORIGINAL_NUVIO to stringResource(R.string.v2_experience_original)
++                InterfaceExperience.ORIGINAL_NUVIO to stringResource(R.string.v2_experience_original),
++                InterfaceExperience.LEGACY to stringResource(R.string.v2_experience_legacy)
+             ),
+             onSelect = { value ->
+                 DeviceUiPreferenceStore.update(context) { it.copy(interfaceExperience = value) }
++                if (value == InterfaceExperience.LEGACY) {
++                    themeViewModel.onEvent(ThemeSettingsEvent.SelectTheme(AppTheme.LEGACY))
++                    themeViewModel.onEvent(ThemeSettingsEvent.SelectFont(AppFont.INTER_DISPLAY))
++                }
+             }
+         )
+         if (appearance != null) {
+diff --git a/app/src/main/java/com/nuvio/tv/ui/theme/Theme.kt b/app/src/main/java/com/nuvio/tv/ui/theme/Theme.kt
+index b1231186e..9f8e4b970 100644
+--- a/app/src/main/java/com/nuvio/tv/ui/theme/Theme.kt
++++ b/app/src/main/java/com/nuvio/tv/ui/theme/Theme.kt
+@@ -72,6 +72,9 @@ val LocalNuvioFocusRingStyle = staticCompositionLocalOf {
+     createFocusRingStyle(ThemeColors.Ocean)
+ }
+ 
++/** True when Interface Experience is Legacy (classic detail/menus chrome). */
++val LocalLegacyLook = staticCompositionLocalOf { false }
++
+ @OptIn(ExperimentalTvMaterial3Api::class)
+ @Composable
+ fun NuvioTheme(
+@@ -85,11 +88,12 @@ fun NuvioTheme(
+     presentation: ResolvedAppearance? = null,
+     content: @Composable () -> Unit
+ ) {
+-    // Legacy theme always uses Original Nuvio chrome (pill Play, IMDb on episode cards, etc.).
++    // V2 chrome only when Interface Experience is Nuvio V2.
+     val appearance = presentation?.appearance?.takeIf {
+-        appTheme != AppTheme.LEGACY &&
+-            presentation.device.interfaceExperience == InterfaceExperience.NUVIO_V2
++        presentation.device.interfaceExperience == InterfaceExperience.NUVIO_V2
+     }
++    val legacyLook = presentation?.device?.interfaceExperience == InterfaceExperience.LEGACY ||
++        (presentation == null && appTheme == AppTheme.LEGACY)
+     val originalPalette = remember(appTheme, customThemeColors) {
+         ThemeColors.getColorPalette(appTheme, customThemeColors)
+     }
+@@ -160,7 +164,8 @@ fun NuvioTheme(
+             SettingsPresentation.GLASS -> SettingsUiStyle.ZEN
+             null -> settingsUiStyle
+         },
+-        LocalNuvioFocusRingStyle provides focusRingStyle
++        LocalNuvioFocusRingStyle provides focusRingStyle,
++        LocalLegacyLook provides legacyLook
+     ) {
+         val baseDensity = LocalDensity.current
+         val scaledDensity = remember(baseDensity, uiScalePercent) {
+@@ -246,6 +251,11 @@ object NuvioTheme {
+         @ReadOnlyComposable
+         get() = LocalAppTheme.current
+ 
++    val isLegacyLook: Boolean
++        @Composable
++        @ReadOnlyComposable
++        get() = LocalLegacyLook.current
++
+     val arcPalette: ArcPalette
+         @Composable
+         @ReadOnlyComposable
+diff --git a/app/src/main/java/com/nuvio/tv/ui/v2/appearance/UiPresentationEnvironment.kt b/app/src/main/java/com/nuvio/tv/ui/v2/appearance/UiPresentationEnvironment.kt
+index cb3a1a3bd..cf1fa8edf 100644
+--- a/app/src/main/java/com/nuvio/tv/ui/v2/appearance/UiPresentationEnvironment.kt
++++ b/app/src/main/java/com/nuvio/tv/ui/v2/appearance/UiPresentationEnvironment.kt
+@@ -66,7 +66,7 @@ fun rememberStableUiScale(
+ ): UiScaleDecision {
+     val resolver = remember { UiScaleResolver() }
+     val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState()
+-    fun resolve() = if (preferences.interfaceExperience == InterfaceExperience.ORIGINAL_NUVIO) {
++    fun resolve() = if (preferences.interfaceExperience != InterfaceExperience.NUVIO_V2) {
+         UiScaleDecision(originalScale, "Original Nuvio")
+     } else resolver.resolve(canvas, preferences)
+     var decision by remember { mutableStateOf(resolve()) }
+diff --git a/app/src/main/java/com/nuvio/tv/ui/v2/components/NuvioFocusSurface.kt b/app/src/main/java/com/nuvio/tv/ui/v2/components/NuvioFocusSurface.kt
+index 41d225fe2..4f0397b8c 100644
+--- a/app/src/main/java/com/nuvio/tv/ui/v2/components/NuvioFocusSurface.kt
++++ b/app/src/main/java/com/nuvio/tv/ui/v2/components/NuvioFocusSurface.kt
+@@ -34,7 +34,7 @@ fun Modifier.nuvioV2Focus(focused: Boolean, shape: Shape, accentOverride: Color?
+     val appearance = LocalV2Appearance.current ?: return this
+     val clearGlass = usesClearGlassTheme() || (NuvioTheme.currentTheme == com.nuvio.tv.domain.model.AppTheme.GLASS &&
+         appearance.focusStyle == com.nuvio.tv.domain.model.FocusStyle.CINEMATIC_FOCUS)
+-    val transform = if (NuvioTheme.currentTheme == com.nuvio.tv.domain.model.AppTheme.LEGACY) FocusTransform.Legacy
++    val transform = if (NuvioTheme.isLegacyLook) FocusTransform.Legacy
+         else FocusTransform.forStyle(appearance.focusStyle)
+     val tokens = LocalGlassTokens.current
+     val cinematic = appearance.focusStyle == com.nuvio.tv.domain.model.FocusStyle.CINEMATIC_FOCUS
+diff --git a/app/src/main/res/values/v2_appearance.xml b/app/src/main/res/values/v2_appearance.xml
+index 6ce41c350..5fe8c9c18 100644
+--- a/app/src/main/res/values/v2_appearance.xml
++++ b/app/src/main/res/values/v2_appearance.xml
+@@ -8,6 +8,7 @@
+     <string name="v2_experience_subtitle">Choose the interface for this device</string>
+     <string name="v2_experience_v2" translatable="false">Nuvio V2</string>
+     <string name="v2_experience_original" translatable="false">Original Nuvio</string>
++    <string name="v2_experience_legacy" translatable="false">Legacy</string>
+     <string name="v2_visual_style_title">Visual style</string>
+     <string name="v2_style_cinematic" translatable="false">Cinematic Glass</string>
+     <string name="v2_style_dark" translatable="false">Pure Liquid Dark</string>
+diff --git a/app/src/test/java/com/nuvio/tv/data/local/DeviceUiMigrationTest.kt b/app/src/test/java/com/nuvio/tv/data/local/DeviceUiMigrationTest.kt
+index 4cef03337..4147bb039 100644
+--- a/app/src/test/java/com/nuvio/tv/data/local/DeviceUiMigrationTest.kt
++++ b/app/src/test/java/com/nuvio/tv/data/local/DeviceUiMigrationTest.kt
+@@ -19,7 +19,7 @@ class DeviceUiMigrationTest {
+             val value = DeviceUiPreferenceCodec.decode(migrated)
+             assertEquals(saved, value.manualUiScalePercent)
+             assertEquals(UiScaleMode.MANUAL, value.uiScaleMode)
+-            assertEquals(InterfaceExperience.ORIGINAL_NUVIO, value.interfaceExperience)
++            assertEquals(InterfaceExperience.LEGACY, value.interfaceExperience)
+             assertFalse(migration.shouldMigrate(migrated))
+         }
+     }
+@@ -43,7 +43,7 @@ class DeviceUiMigrationTest {
+             DeviceUiPreferenceCodec.fineTune to 999
+         )
+         val decoded = DeviceUiPreferenceCodec.decode(p)
+-        assertEquals(InterfaceExperience.ORIGINAL_NUVIO, decoded.interfaceExperience)
++        assertEquals(InterfaceExperience.LEGACY, decoded.interfaceExperience)
+         assertEquals(UiScaleMode.AUTOMATIC, decoded.uiScaleMode)
+         assertEquals(75, decoded.manualUiScalePercent)
+         assertEquals(10, decoded.autoScaleFineTunePercent)
 -- 
 2.43.0
 
