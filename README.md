@@ -8,11 +8,10 @@ Login uses the same public Nuvio project config as official 2.0.8.
 
 Nuvio Arc with Legacy colours/font/poster focus. Launcher name: **Nuvio Legacy Arc**. Package: `com.nuvio.tv.test.legacyarc`.
 
-**Use the GitHub Release download (same hosting as official Arc):**
-- [Download APK from Releases](https://github.com/behzadahmed/firestick-test-apk/releases/download/legacy-arc-firestick-1/Nuvio-Legacy-Arc-armv7.apk)
-- Release page: https://github.com/behzadahmed/firestick-test-apk/releases/tag/legacy-arc-firestick-1
+**Install this build (testOnly fixed):**
+- https://github.com/behzadahmed/firestick-test-apk/releases/download/legacy-arc-firestick-2/Nuvio-Legacy-Arc-armv7.apk
 
-Do **not** use the LFS raw/main links for this build — Fire Stick Downloader often fails those silently.
+Older `legacy-arc-firestick-1` will not install on Fire Stick (it was marked test-only).
 
 ## Legacy native build (armv7 for Fire Stick)
 
