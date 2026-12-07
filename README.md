@@ -4,7 +4,14 @@ Temporary **Lite debug** build for testing remux buffers, IEC DTS-HD MA / DTS:X,
 
 Login uses the same public Nuvio project config as official 2.0.8.
 
-## Download (armv7 for Fire Stick)
+## Arc with the Legacy look (armv7, Fire Stick)
+
+Nuvio Arc with a Legacy theme, Inter Display font and Legacy poster focus as defaults. Installs next to Arc and Legacy (package `com.nuvio.tv.test.legacy.debug`, shown as **Nuvio Legacy**).
+
+- [APK](https://github.com/behzadahmed/firestick-test-apk/raw/main/Nuvio-Legacy-Arc-armv7-firestick.apk)
+- Source changes: [`patches/arc-legacy-look.patch`](patches/arc-legacy-look.patch) (apply on ysosrs123/NuvioTV-Fork `5a207a7`)
+
+## Legacy native build (armv7 for Fire Stick)
 
 - [APK armv7 (Fire Stick)](https://github.com/behzadahmed/firestick-test-apk/raw/main/Nuvio-2.0.8-android-lite-armv7-firestick-debug.apk)
 - [ZIP armv7](https://github.com/behzadahmed/firestick-test-apk/raw/main/Nuvio-2.0.8-android-lite-armv7-firestick-debug.zip)
