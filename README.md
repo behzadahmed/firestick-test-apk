@@ -6,17 +6,13 @@ Login uses the same public Nuvio project config as official 2.0.8.
 
 ## Arc with the Legacy look (armv7, Fire Stick)
 
-Nuvio Arc with a Legacy theme, Inter Display font and Legacy poster focus as defaults. Installs next to Arc and Legacy (package `com.nuvio.tv.test.legacy.debug`, shown as **Nuvio Legacy**).
+Nuvio Arc with Legacy colours/font/poster focus. Launcher name: **Nuvio Legacy Arc**. Package: `com.nuvio.tv.test.legacyarc` (installs next to Arc and native Legacy).
 
-- [APK (~111 MB)](https://github.com/behzadahmed/firestick-test-apk/raw/main/Nuvio-Legacy-Arc-armv7-firestick.apk)
-- [ZIP (~98 MB, easier for Downloader)](https://github.com/behzadahmed/firestick-test-apk/raw/main/Nuvio-Legacy-Arc-armv7-firestick.zip)
-- Source changes: [`patches/arc-legacy-look.patch`](patches/arc-legacy-look.patch) (apply on ysosrs123/NuvioTV-Fork `5a207a7`)
+- [APK](https://github.com/behzadahmed/firestick-test-apk/raw/main/Nuvio-Legacy-Arc-armv7-firestick.apk)
+- [ZIP](https://github.com/behzadahmed/firestick-test-apk/raw/main/Nuvio-Legacy-Arc-armv7-firestick.zip)
+- Source changes: [`patches/arc-legacy-look.patch`](patches/arc-legacy-look.patch)
 
-If install says **App not installed**:
-1. Prefer the **ZIP**, open it on the Stick, then install the APK inside.
-2. Settings → My Fire TV → Developer options → **Apps from Unknown Sources** / install from Downloader = On.
-3. Uninstall any previous "Nuvio Legacy" that came from the Arc file (same package), then install again.
-4. Free at least ~300 MB storage before installing.
+**If install failed before:** that build had a bad signature. Use this new file. Uninstall any failed "Nuvio Legacy"/"Nuvio Legacy Arc" first, then install the ZIP or APK above.
 
 ## Legacy native build (armv7 for Fire Stick)
 
